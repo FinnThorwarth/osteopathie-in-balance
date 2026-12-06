@@ -42,7 +42,7 @@ prototype(Thorwarth.BaseSite:Component.Organism.Footer) < prototype(Neos.Fusion:
                                 class="w-[100px] h-[100px] lg:w-[120px] lg:h-[120px]"
                             />
                             <p class="mt-2 text-xs lg:text-sm leading-snug text-center md:absolute md:top-full md:w-max">
-                                <span class="whitespace-nowrap md:block">Kindersiegel durch</span> <span class="whitespace-nowrap md:block">Anna-Liesa Rixgens</span>
+                                <span class="whitespace-nowrap md:block">Das VOD-Kindersiegel wird</span> <span class="whitespace-nowrap md:block">von Anna-Liesa Rixgens geführt</span>
                             </p>
                         </div>
                     </div>
