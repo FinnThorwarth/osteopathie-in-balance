@@ -20,8 +20,8 @@
         }
     },
     "require": {
-        "neos/neos": "~9.1.0",
-        "neos/contentgraph-doctrinedbaladapter": "~9.1.0",
+        "neos/neos": "~9.1.12",
+        "neos/contentgraph-doctrinedbaladapter": "~9.1.12",
         "neos/neos-ui": "~9.1.0",
         "neos/seo": "~4.1",
         "neos/redirecthandler": "~6.0.2",
@@ -34,7 +34,8 @@
         "osteopathieinbalance/site": "dev-main",
         "symfony/microsoft-graph-mailer": "^7.4",
         "flowpack/neos-matomo": "^4.0",
-        "thorwarth/neos-mcp": "@dev"
+        "thorwarth/neos-mcp": "@dev",
+        "neos/flow": "~9.1.7"
     },
     "require-dev": {
         "neos/buildessentials": "~9.1.0",

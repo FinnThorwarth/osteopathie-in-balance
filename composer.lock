@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ce12ef2a4f3d16a3da0a6d73e6ca40f2",
+    "content-hash": "97af21af7fe2f7cdc9ddb367627db547",
     "packages": [
         {
             "name": "behat/transliterator",
@@ -2853,16 +2853,16 @@
         },
         {
             "name": "neos/cache",
-            "version": "9.1.5",
+            "version": "9.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/cache.git",
-                "reference": "d15e0ab950dc59b302f3144c537d24d752b8878c"
+                "reference": "da2be43da1bd4f0c71375263441755d1cd7494c2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neos/cache/zipball/d15e0ab950dc59b302f3144c537d24d752b8878c",
-                "reference": "d15e0ab950dc59b302f3144c537d24d752b8878c",
+                "url": "https://api.github.com/repos/neos/cache/zipball/da2be43da1bd4f0c71375263441755d1cd7494c2",
+                "reference": "da2be43da1bd4f0c71375263441755d1cd7494c2",
                 "shasum": ""
             },
             "require": {
@@ -2906,7 +2906,7 @@
             "description": "Neos Cache Framework",
             "homepage": "http://flow.neos.io",
             "support": {
-                "source": "https://github.com/neos/cache/tree/9.1.5"
+                "source": "https://github.com/neos/cache/tree/9.1.7"
             },
             "funding": [
                 {
@@ -2914,20 +2914,21 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-10-30T20:56:39+00:00"
+            "time": "2026-12-01T09:09:58+00:00",
+            "published-time": "2026-12-01T09:38:27+00:00"
         },
         {
             "name": "neos/composer-plugin",
-            "version": "2.1.3",
+            "version": "2.1.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/composer-plugin.git",
-                "reference": "6f148a5c61bb9b5f03f064c1f74829381c3fdaca"
+                "reference": "a714b4afc1fef79673deefb8247edf82be5981da"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neos/composer-plugin/zipball/6f148a5c61bb9b5f03f064c1f74829381c3fdaca",
-                "reference": "6f148a5c61bb9b5f03f064c1f74829381c3fdaca",
+                "url": "https://api.github.com/repos/neos/composer-plugin/zipball/a714b4afc1fef79673deefb8247edf82be5981da",
+                "reference": "a714b4afc1fef79673deefb8247edf82be5981da",
                 "shasum": ""
             },
             "require": {
@@ -2965,20 +2966,21 @@
                     "type": "custom"
                 }
             ],
-            "time": "2021-12-08T07:52:06+00:00"
+            "time": "2026-12-01T09:46:28+00:00",
+            "published-time": "2026-12-01T09:47:51+00:00"
         },
         {
             "name": "neos/contentgraph-doctrinedbaladapter",
-            "version": "9.1.10",
+            "version": "9.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/contentgraph-doctrinedbaladapter.git",
-                "reference": "a39b3c60595f0ed216acc7eb9d342575f4a13ad3"
+                "reference": "2d560f859a300b049733dc0c2da506c265ac5661"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neos/contentgraph-doctrinedbaladapter/zipball/a39b3c60595f0ed216acc7eb9d342575f4a13ad3",
-                "reference": "a39b3c60595f0ed216acc7eb9d342575f4a13ad3",
+                "url": "https://api.github.com/repos/neos/contentgraph-doctrinedbaladapter/zipball/2d560f859a300b049733dc0c2da506c265ac5661",
+                "reference": "2d560f859a300b049733dc0c2da506c265ac5661",
                 "shasum": ""
             },
             "require": {
@@ -3012,20 +3014,21 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-09-30T14:05:51+00:00"
+            "time": "2026-10-27T10:45:44+00:00",
+            "published-time": "2026-12-01T09:53:46+00:00"
         },
         {
             "name": "neos/contentrepository-core",
-            "version": "9.1.10",
+            "version": "9.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/contentrepository-core.git",
-                "reference": "9c2eb60d8d0c850c42f740211cf0dfa6a0646ca9"
+                "reference": "81588020422270282e007821e274b4b57f3c37bb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neos/contentrepository-core/zipball/9c2eb60d8d0c850c42f740211cf0dfa6a0646ca9",
-                "reference": "9c2eb60d8d0c850c42f740211cf0dfa6a0646ca9",
+                "url": "https://api.github.com/repos/neos/contentrepository-core/zipball/81588020422270282e007821e274b4b57f3c37bb",
+                "reference": "81588020422270282e007821e274b4b57f3c37bb",
                 "shasum": ""
             },
             "require": {
@@ -3070,11 +3073,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-21T14:47:03+00:00"
+            "time": "2026-11-24T12:40:47+00:00",
+            "published-time": "2026-12-01T09:54:13+00:00"
         },
         {
             "name": "neos/contentrepository-dbal",
-            "version": "9.1.10",
+            "version": "9.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/contentrepository-dbal.git",
@@ -3114,11 +3118,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-17T18:38:45+00:00"
+            "time": "2026-08-17T18:38:45+00:00",
+            "published-time": "2026-12-01T09:58:40+00:00"
         },
         {
             "name": "neos/contentrepository-export",
-            "version": "9.1.10",
+            "version": "9.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/contentrepository-export.git",
@@ -3167,11 +3172,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-09-16T09:39:00+00:00"
+            "time": "2026-09-16T09:39:00+00:00",
+            "published-time": "2026-12-01T09:54:21+00:00"
         },
         {
             "name": "neos/contentrepository-nodeaccess",
-            "version": "9.1.10",
+            "version": "9.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/contentrepository-nodeaccess.git",
@@ -3291,11 +3297,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-21T14:47:03+00:00"
+            "time": "2026-08-21T14:47:03+00:00",
+            "published-time": "2026-12-01T09:54:35+00:00"
         },
         {
             "name": "neos/contentrepository-nodemigration",
-            "version": "9.1.10",
+            "version": "9.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/contentrepository-nodemigration.git",
@@ -3427,11 +3434,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-04-27T15:43:01+00:00"
+            "time": "2026-04-27T15:43:01+00:00",
+            "published-time": "2026-12-01T09:54:42+00:00"
         },
         {
             "name": "neos/contentrepository-structureadjustment",
-            "version": "9.1.10",
+            "version": "9.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/contentrepository-structureadjustment.git",
@@ -3563,20 +3571,21 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-07-16T12:00:26+00:00"
+            "time": "2026-07-16T12:00:26+00:00",
+            "published-time": "2026-12-01T09:54:58+00:00"
         },
         {
             "name": "neos/contentrepositoryregistry",
-            "version": "9.1.10",
+            "version": "9.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/contentrepositoryregistry.git",
-                "reference": "2077da18c115a051a3790df29c87ae4f8c3e6a83"
+                "reference": "74e33cf417f759eac9a2abb5493ec6a61b73be61"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neos/contentrepositoryregistry/zipball/2077da18c115a051a3790df29c87ae4f8c3e6a83",
-                "reference": "2077da18c115a051a3790df29c87ae4f8c3e6a83",
+                "url": "https://api.github.com/repos/neos/contentrepositoryregistry/zipball/74e33cf417f759eac9a2abb5493ec6a61b73be61",
+                "reference": "74e33cf417f759eac9a2abb5493ec6a61b73be61",
                 "shasum": ""
             },
             "require": {
@@ -3611,11 +3620,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-21T14:47:03+00:00"
+            "time": "2026-10-27T11:07:25+00:00",
+            "published-time": "2026-12-01T09:55:16+00:00"
         },
         {
             "name": "neos/diff",
-            "version": "9.1.10",
+            "version": "9.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/diff.git",
@@ -3652,11 +3662,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2025-10-07T13:15:17+00:00"
+            "time": "2025-10-07T13:15:17+00:00",
+            "published-time": "2026-12-01T09:55:50+00:00"
         },
         {
             "name": "neos/eel",
-            "version": "9.1.5",
+            "version": "9.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/eel.git",
@@ -3692,7 +3703,7 @@
             ],
             "description": "The Embedded Expression Language (Eel) is a building block for creating Domain Specific Languages",
             "support": {
-                "source": "https://github.com/neos/eel/tree/9.1.5"
+                "source": "https://github.com/neos/eel/tree/9.1.7"
             },
             "funding": [
                 {
@@ -3700,11 +3711,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-10-24T13:50:36+00:00"
+            "time": "2026-10-24T13:50:36+00:00",
+            "published-time": "2026-12-01T09:38:30+00:00"
         },
         {
             "name": "neos/error-messages",
-            "version": "9.1.5",
+            "version": "9.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/error-messages.git",
@@ -3735,7 +3747,7 @@
             "description": "Flow error messages",
             "homepage": "http://flow.neos.io",
             "support": {
-                "source": "https://github.com/neos/error-messages/tree/9.1.5"
+                "source": "https://github.com/neos/error-messages/tree/9.1.7"
             },
             "funding": [
                 {
@@ -3743,7 +3755,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-14T14:49:42+00:00"
+            "time": "2026-08-14T14:49:42+00:00",
+            "published-time": "2026-12-01T09:38:36+00:00"
         },
         {
             "name": "neos/eventstore",
@@ -3792,7 +3805,8 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-11-12T15:13:23+00:00"
+            "time": "2026-11-12T15:13:23+00:00",
+            "published-time": "2026-11-12T15:14:37+00:00"
         },
         {
             "name": "neos/eventstore-doctrineadapter",
@@ -3843,20 +3857,21 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-08-31T12:06:05+00:00"
+            "time": "2026-08-31T12:06:05+00:00",
+            "published-time": "2026-08-31T12:06:46+00:00"
         },
         {
             "name": "neos/flow",
-            "version": "9.1.5",
+            "version": "9.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/flow.git",
-                "reference": "3d2956ca2e54bcc6ab3bbe5238e39bebaad8b67f"
+                "reference": "ff3ef02e2189481fe24dadbee471fc2884f79645"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neos/flow/zipball/3d2956ca2e54bcc6ab3bbe5238e39bebaad8b67f",
-                "reference": "3d2956ca2e54bcc6ab3bbe5238e39bebaad8b67f",
+                "url": "https://api.github.com/repos/neos/flow/zipball/ff3ef02e2189481fe24dadbee471fc2884f79645",
+                "reference": "ff3ef02e2189481fe24dadbee471fc2884f79645",
                 "shasum": ""
             },
             "require": {
@@ -3893,7 +3908,7 @@
                 "psr/container": "^1.0",
                 "psr/http-client": "^1.0",
                 "psr/http-factory": "^1.0",
-                "psr/http-message": "^1.0",
+                "psr/http-message": "^1.0 || ^2.0",
                 "psr/http-server-handler": "^1.0",
                 "psr/http-server-middleware": "^1.0",
                 "psr/log": "^2.0 || ^3.0",
@@ -3946,7 +3961,7 @@
             "description": "Flow Application Framework",
             "homepage": "http://flow.neos.io",
             "support": {
-                "source": "https://github.com/neos/flow/tree/9.1.5"
+                "source": "https://github.com/neos/flow/tree/9.1.7"
             },
             "funding": [
                 {
@@ -3954,11 +3969,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-11-13T09:09:25+00:00"
+            "time": "2026-12-01T09:36:24+00:00",
+            "published-time": "2026-12-01T09:39:08+00:00"
         },
         {
             "name": "neos/flow-log",
-            "version": "9.1.5",
+            "version": "9.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/flow-log.git",
@@ -3999,7 +4015,7 @@
             "description": "Flow Framework Logger",
             "homepage": "http://flow.neos.io",
             "support": {
-                "source": "https://github.com/neos/flow-log/tree/9.1.5"
+                "source": "https://github.com/neos/flow-log/tree/9.1.7"
             },
             "funding": [
                 {
@@ -4007,20 +4023,21 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-14T14:56:54+00:00"
+            "time": "2026-08-14T14:56:54+00:00",
+            "published-time": "2026-12-01T09:39:14+00:00"
         },
         {
             "name": "neos/fluid-adaptor",
-            "version": "9.1.5",
+            "version": "9.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/fluidadaptor.git",
-                "reference": "8e94b6734ecbcaf0ea4c500756c2749cf5a810a6"
+                "reference": "55791110fee3a6294a91cf50e7c1987b50561129"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neos/fluidadaptor/zipball/8e94b6734ecbcaf0ea4c500756c2749cf5a810a6",
-                "reference": "8e94b6734ecbcaf0ea4c500756c2749cf5a810a6",
+                "url": "https://api.github.com/repos/neos/fluidadaptor/zipball/55791110fee3a6294a91cf50e7c1987b50561129",
+                "reference": "55791110fee3a6294a91cf50e7c1987b50561129",
                 "shasum": ""
             },
             "require": {
@@ -4044,7 +4061,7 @@
             ],
             "description": "Fluid Templating Framework Adaptor",
             "support": {
-                "source": "https://github.com/neos/fluidadaptor/tree/9.1.5"
+                "source": "https://github.com/neos/fluidadaptor/tree/9.1.7"
             },
             "funding": [
                 {
@@ -4052,24 +4069,25 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-21T14:45:54+00:00"
+            "time": "2026-12-01T09:09:58+00:00",
+            "published-time": "2026-12-01T09:39:32+00:00"
         },
         {
             "name": "neos/form",
-            "version": "6.0.3",
+            "version": "6.1.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/form.git",
-                "reference": "c44c1794fe7751d0e8d2294d99e92921581e533c"
+                "reference": "bfeb99a4511aa202bd58dc63246f42f01a1d12f3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neos/form/zipball/c44c1794fe7751d0e8d2294d99e92921581e533c",
-                "reference": "c44c1794fe7751d0e8d2294d99e92921581e533c",
+                "url": "https://api.github.com/repos/neos/form/zipball/bfeb99a4511aa202bd58dc63246f42f01a1d12f3",
+                "reference": "bfeb99a4511aa202bd58dc63246f42f01a1d12f3",
                 "shasum": ""
             },
             "require": {
-                "neos/flow": "^8.0  || ^9.0",
+                "neos/flow": "^8.4  || ^9.0",
                 "php": "^8.2"
             },
             "replace": {
@@ -4182,7 +4200,7 @@
             "description": "Extensible and flexible API for building web forms",
             "support": {
                 "issues": "https://github.com/neos/form/issues",
-                "source": "https://github.com/neos/form/tree/6.0.3"
+                "source": "https://github.com/neos/form/tree/6.1.4"
             },
             "funding": [
                 {
@@ -4190,20 +4208,21 @@
                     "type": "custom"
                 }
             ],
-            "time": "2025-07-31T07:47:39+00:00"
+            "time": "2026-11-17T08:12:22+00:00",
+            "published-time": "2026-11-17T08:15:56+00:00"
         },
         {
             "name": "neos/form-builder",
-            "version": "3.0.4",
+            "version": "3.0.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/form-builder.git",
-                "reference": "c4542d3ec8b9b9eada98457e8760b0251bdd90f2"
+                "reference": "d8d8260945b7e89696fd13e7817d05dacbb2c0c8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neos/form-builder/zipball/c4542d3ec8b9b9eada98457e8760b0251bdd90f2",
-                "reference": "c4542d3ec8b9b9eada98457e8760b0251bdd90f2",
+                "url": "https://api.github.com/repos/neos/form-builder/zipball/d8d8260945b7e89696fd13e7817d05dacbb2c0c8",
+                "reference": "d8d8260945b7e89696fd13e7817d05dacbb2c0c8",
                 "shasum": ""
             },
             "require": {
@@ -4228,7 +4247,7 @@
             "description": "Flow Form Framework integration into Neos CMS",
             "support": {
                 "issues": "https://github.com/neos/form-builder/issues",
-                "source": "https://github.com/neos/form-builder/tree/3.0.4"
+                "source": "https://github.com/neos/form-builder/tree/3.0.5"
             },
             "funding": [
                 {
@@ -4236,20 +4255,21 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-02-26T08:55:49+00:00"
+            "time": "2026-04-25T11:47:44+00:00",
+            "published-time": "2026-04-25T11:48:20+00:00"
         },
         {
             "name": "neos/fusion",
-            "version": "9.1.10",
+            "version": "9.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/fusion.git",
-                "reference": "64881e170182f7181f493b5a0b2c8d581bd052ea"
+                "reference": "ef6dc2730d19da21c166aed445aeb04dbba7749a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neos/fusion/zipball/64881e170182f7181f493b5a0b2c8d581bd052ea",
-                "reference": "64881e170182f7181f493b5a0b2c8d581bd052ea",
+                "url": "https://api.github.com/repos/neos/fusion/zipball/ef6dc2730d19da21c166aed445aeb04dbba7749a",
+                "reference": "ef6dc2730d19da21c166aed445aeb04dbba7749a",
                 "shasum": ""
             },
             "require": {
@@ -4262,7 +4282,8 @@
                 "neos/utility-arrays": "*",
                 "neos/utility-objecthandling": "*",
                 "neos/utility-unicode": "*",
-                "php": "^8.2"
+                "php": "^8.2",
+                "symfony/serializer": "^6.3"
             },
             "replace": {
                 "typo3/typoscript": "self.version"
@@ -4374,11 +4395,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-17T18:38:45+00:00"
+            "time": "2026-12-01T09:21:27+00:00",
+            "published-time": "2026-12-01T09:56:04+00:00"
         },
         {
             "name": "neos/fusion-afx",
-            "version": "9.1.10",
+            "version": "9.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/fusion-afx.git",
@@ -4428,26 +4450,27 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-17T18:38:45+00:00"
+            "time": "2026-08-17T18:38:45+00:00",
+            "published-time": "2026-12-01T09:56:07+00:00"
         },
         {
             "name": "neos/fusion-form",
-            "version": "3.0.4",
+            "version": "v3.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/fusion-form.git",
-                "reference": "6628181fcc0411616c06bfc9f76d30f939b152b6"
+                "reference": "9ebb85c143572f7910e0ac029a4b6f141e077dd5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neos/fusion-form/zipball/6628181fcc0411616c06bfc9f76d30f939b152b6",
-                "reference": "6628181fcc0411616c06bfc9f76d30f939b152b6",
+                "url": "https://api.github.com/repos/neos/fusion-form/zipball/9ebb85c143572f7910e0ac029a4b6f141e077dd5",
+                "reference": "9ebb85c143572f7910e0ac029a4b6f141e077dd5",
                 "shasum": ""
             },
             "require": {
                 "neos/flow": "^8.0 || ^9.0",
                 "neos/fusion": "^8.0 || ^9.0",
-                "neos/fusion-afx": "^1.2 || ^7.0 || ^8.0 || ^9.0",
+                "neos/fusion-afx": "^8.0 || ^9.0",
                 "neos/utility-arrays": "*",
                 "neos/utility-objecthandling": "*",
                 "php": ">=8.2",
@@ -4456,7 +4479,7 @@
             "require-dev": {
                 "neos/symfonymailer": "^0.1.0",
                 "phpstan/phpstan": "^2.1",
-                "phpunit/phpunit": "^7.1 || ^8.0 || ^9.0"
+                "phpunit/phpunit": "~11.5"
             },
             "suggest": {
                 "neos/symfonymailer": "Required for the Neos.Fusion.Form.Runtime:Email action to work"
@@ -4474,7 +4497,7 @@
             "description": "Fusion Form",
             "support": {
                 "issues": "https://github.com/neos/fusion-form/issues",
-                "source": "https://github.com/neos/fusion-form/tree/3.0.4"
+                "source": "https://github.com/neos/fusion-form/tree/v3.1.1"
             },
             "funding": [
                 {
@@ -4482,11 +4505,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-02-10T07:41:00+00:00"
+            "time": "2026-08-13T14:29:05+00:00",
+            "published-time": "2026-08-13T14:31:54+00:00"
         },
         {
             "name": "neos/http-factories",
-            "version": "9.1.5",
+            "version": "9.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/http-factories.git",
@@ -4522,7 +4546,7 @@
             "description": "PSR-17 HTTP Factories",
             "homepage": "http://flow.neos.io",
             "support": {
-                "source": "https://github.com/neos/http-factories/tree/9.1.5"
+                "source": "https://github.com/neos/http-factories/tree/9.1.7"
             },
             "funding": [
                 {
@@ -4530,7 +4554,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2025-12-12T16:15:35+00:00"
+            "time": "2025-12-12T16:15:35+00:00",
+            "published-time": "2026-12-01T09:39:40+00:00"
         },
         {
             "name": "neos/imagine",
@@ -4673,20 +4698,21 @@
                     "type": "custom"
                 }
             ],
-            "time": "2023-04-29T12:55:00+00:00"
+            "time": "2023-04-29T12:55:00+00:00",
+            "published-time": "2023-05-02T08:01:26+00:00"
         },
         {
             "name": "neos/media",
-            "version": "9.1.10",
+            "version": "9.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/media.git",
-                "reference": "bfa5c08a42fc4e4b2efc6b0d512fb6e75884f6ac"
+                "reference": "8ff134bc1837dcfe6570056fca7b12d41ba72c16"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neos/media/zipball/bfa5c08a42fc4e4b2efc6b0d512fb6e75884f6ac",
-                "reference": "bfa5c08a42fc4e4b2efc6b0d512fb6e75884f6ac",
+                "url": "https://api.github.com/repos/neos/media/zipball/8ff134bc1837dcfe6570056fca7b12d41ba72c16",
+                "reference": "8ff134bc1837dcfe6570056fca7b12d41ba72c16",
                 "shasum": ""
             },
             "require": {
@@ -4819,20 +4845,21 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-17T18:38:45+00:00"
+            "time": "2026-11-12T14:35:04+00:00",
+            "published-time": "2026-12-01T09:56:19+00:00"
         },
         {
             "name": "neos/media-browser",
-            "version": "9.1.10",
+            "version": "9.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/media-browser.git",
-                "reference": "9f0c4b65b6677411894edb7a0fc1c5f1aa2bdce2"
+                "reference": "4b50556d8d8597b0a2c9f5120898dfd82885eff4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neos/media-browser/zipball/9f0c4b65b6677411894edb7a0fc1c5f1aa2bdce2",
-                "reference": "9f0c4b65b6677411894edb7a0fc1c5f1aa2bdce2",
+                "url": "https://api.github.com/repos/neos/media-browser/zipball/4b50556d8d8597b0a2c9f5120898dfd82885eff4",
+                "reference": "4b50556d8d8597b0a2c9f5120898dfd82885eff4",
                 "shasum": ""
             },
             "require": {
@@ -4954,20 +4981,21 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-10-05T13:24:34+00:00"
+            "time": "2026-12-01T09:21:27+00:00",
+            "published-time": "2026-12-01T09:56:32+00:00"
         },
         {
             "name": "neos/neos",
-            "version": "9.1.10",
+            "version": "9.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/neos.git",
-                "reference": "084ab143ac7dd09f61ffb924cad18f5fe9646f63"
+                "reference": "37cfb895bd19b71f0f1f66515fad9fed2070ad8b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neos/neos/zipball/084ab143ac7dd09f61ffb924cad18f5fe9646f63",
-                "reference": "084ab143ac7dd09f61ffb924cad18f5fe9646f63",
+                "url": "https://api.github.com/repos/neos/neos/zipball/37cfb895bd19b71f0f1f66515fad9fed2070ad8b",
+                "reference": "37cfb895bd19b71f0f1f66515fad9fed2070ad8b",
                 "shasum": ""
             },
             "require": {
@@ -5116,7 +5144,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-10-05T13:39:27+00:00"
+            "time": "2026-12-01T09:49:48+00:00",
+            "published-time": "2026-12-01T09:56:54+00:00"
         },
         {
             "name": "neos/neos-ui",
@@ -5235,7 +5264,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-07-09T08:12:05+00:00"
+            "time": "2026-07-09T08:12:05+00:00",
+            "published-time": "2026-07-09T08:27:20+00:00"
         },
         {
             "name": "neos/neos-ui-compiled",
@@ -5276,7 +5306,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-07-09T08:28:18+00:00"
+            "time": "2026-07-09T08:28:18+00:00",
+            "published-time": "2026-07-09T08:28:28+00:00"
         },
         {
             "name": "neos/party",
@@ -5417,7 +5448,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-13T13:59:35+00:00"
+            "time": "2026-08-13T13:59:35+00:00",
+            "published-time": "2026-08-13T14:01:38+00:00"
         },
         {
             "name": "neos/redirecthandler",
@@ -5494,7 +5526,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2025-06-02T21:04:47+00:00"
+            "time": "2025-06-02T21:04:47+00:00",
+            "published-time": "2025-06-02T21:05:35+00:00"
         },
         {
             "name": "neos/redirecthandler-databasestorage",
@@ -5579,7 +5612,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2025-06-02T20:54:25+00:00"
+            "time": "2025-06-02T20:54:25+00:00",
+            "published-time": "2025-06-02T21:01:08+00:00"
         },
         {
             "name": "neos/redirecthandler-ui",
@@ -5712,20 +5746,21 @@
                     "type": "custom"
                 }
             ],
-            "time": "2025-06-02T21:14:29+00:00"
+            "time": "2025-06-02T21:14:29+00:00",
+            "published-time": "2025-06-02T21:28:01+00:00"
         },
         {
             "name": "neos/seo",
-            "version": "4.1.6",
+            "version": "4.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/neos-seo.git",
-                "reference": "514bf0f00662c914ce42bbf283c23cb8ed9bef64"
+                "reference": "c1d9a937c42a5c716f9913ed4e0eb6fcbf76f39d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neos/neos-seo/zipball/514bf0f00662c914ce42bbf283c23cb8ed9bef64",
-                "reference": "514bf0f00662c914ce42bbf283c23cb8ed9bef64",
+                "url": "https://api.github.com/repos/neos/neos-seo/zipball/c1d9a937c42a5c716f9913ed4e0eb6fcbf76f39d",
+                "reference": "c1d9a937c42a5c716f9913ed4e0eb6fcbf76f39d",
                 "shasum": ""
             },
             "require": {
@@ -5823,7 +5858,7 @@
             "description": "SEO configuration and tools for Neos",
             "support": {
                 "issues": "https://github.com/neos/neos-seo/issues",
-                "source": "https://github.com/neos/neos-seo/tree/4.1.6"
+                "source": "https://github.com/neos/neos-seo/tree/4.3.0"
             },
             "funding": [
                 {
@@ -5831,7 +5866,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2025-06-13T08:59:26+00:00"
+            "time": "2026-10-14T12:00:32+00:00",
+            "published-time": "2026-10-14T18:53:43+00:00"
         },
         {
             "name": "neos/symfonymailer",
@@ -5873,11 +5909,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2025-12-16T14:27:51+00:00"
+            "time": "2025-12-16T14:27:51+00:00",
+            "published-time": "2026-02-26T20:54:28+00:00"
         },
         {
             "name": "neos/utility-arrays",
-            "version": "9.1.5",
+            "version": "9.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/utility-arrays.git",
@@ -5915,7 +5952,7 @@
             "description": "Flow Array Utilities",
             "homepage": "http://flow.neos.io",
             "support": {
-                "source": "https://github.com/neos/utility-arrays/tree/9.1.5"
+                "source": "https://github.com/neos/utility-arrays/tree/9.1.7"
             },
             "funding": [
                 {
@@ -5923,11 +5960,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-14T14:56:54+00:00"
+            "time": "2026-08-14T14:56:54+00:00",
+            "published-time": "2026-12-01T09:52:06+00:00"
         },
         {
             "name": "neos/utility-files",
-            "version": "9.1.5",
+            "version": "9.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/utility-files.git",
@@ -5965,7 +6003,7 @@
             "description": "Flow Files Utilities",
             "homepage": "http://flow.neos.io",
             "support": {
-                "source": "https://github.com/neos/utility-files/tree/9.1.5"
+                "source": "https://github.com/neos/utility-files/tree/9.1.7"
             },
             "funding": [
                 {
@@ -5973,11 +6011,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-21T14:45:54+00:00"
+            "time": "2026-08-21T14:45:54+00:00",
+            "published-time": "2026-12-01T09:40:06+00:00"
         },
         {
             "name": "neos/utility-mediatypes",
-            "version": "9.1.5",
+            "version": "9.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/utility-mediatypes.git",
@@ -6014,7 +6053,7 @@
             "description": "Flow Media Types Utilities",
             "homepage": "http://flow.neos.io",
             "support": {
-                "source": "https://github.com/neos/utility-mediatypes/tree/9.1.5"
+                "source": "https://github.com/neos/utility-mediatypes/tree/9.1.7"
             },
             "funding": [
                 {
@@ -6022,11 +6061,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-14T14:56:54+00:00"
+            "time": "2026-08-14T14:56:54+00:00",
+            "published-time": "2026-12-01T09:40:15+00:00"
         },
         {
             "name": "neos/utility-objecthandling",
-            "version": "9.1.5",
+            "version": "9.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/utility-objecthandling.git",
@@ -6064,7 +6104,7 @@
             "description": "Flow array/object property and type utilities",
             "homepage": "http://flow.neos.io",
             "support": {
-                "source": "https://github.com/neos/utility-objecthandling/tree/9.1.5"
+                "source": "https://github.com/neos/utility-objecthandling/tree/9.1.7"
             },
             "funding": [
                 {
@@ -6072,11 +6112,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-21T14:45:54+00:00"
+            "time": "2026-08-21T14:45:54+00:00",
+            "published-time": "2026-12-01T09:40:24+00:00"
         },
         {
             "name": "neos/utility-opcodecache",
-            "version": "9.1.5",
+            "version": "9.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/utility-opcodecache.git",
@@ -6109,7 +6150,7 @@
             "description": "Flow Opcode Cache Utilities",
             "homepage": "http://flow.neos.io",
             "support": {
-                "source": "https://github.com/neos/utility-opcodecache/tree/9.1.5"
+                "source": "https://github.com/neos/utility-opcodecache/tree/9.1.7"
             },
             "funding": [
                 {
@@ -6117,11 +6158,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-18T13:22:30+00:00"
+            "time": "2026-08-18T13:22:30+00:00",
+            "published-time": "2026-12-01T09:40:32+00:00"
         },
         {
             "name": "neos/utility-pdo",
-            "version": "9.1.5",
+            "version": "9.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/utility-pdo.git",
@@ -6154,7 +6196,7 @@
             "description": "Flow PDO Utilities",
             "homepage": "http://flow.neos.io",
             "support": {
-                "source": "https://github.com/neos/utility-pdo/tree/9.1.5"
+                "source": "https://github.com/neos/utility-pdo/tree/9.1.7"
             },
             "funding": [
                 {
@@ -6162,11 +6204,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2025-12-12T16:15:35+00:00"
+            "time": "2025-12-12T16:15:35+00:00",
+            "published-time": "2026-12-01T09:40:39+00:00"
         },
         {
             "name": "neos/utility-schema",
-            "version": "9.1.5",
+            "version": "9.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/utility-schema.git",
@@ -6204,7 +6247,7 @@
             "description": "Flow Schema Utilities",
             "homepage": "http://flow.neos.io",
             "support": {
-                "source": "https://github.com/neos/utility-schema/tree/9.1.5"
+                "source": "https://github.com/neos/utility-schema/tree/9.1.7"
             },
             "funding": [
                 {
@@ -6212,11 +6255,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-21T14:45:54+00:00"
+            "time": "2026-08-21T14:45:54+00:00",
+            "published-time": "2026-12-01T09:40:48+00:00"
         },
         {
             "name": "neos/utility-unicode",
-            "version": "9.1.5",
+            "version": "9.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/utility-unicode.git",
@@ -6252,7 +6296,7 @@
             "description": "Flow Unicode Utilities",
             "homepage": "http://flow.neos.io",
             "support": {
-                "source": "https://github.com/neos/utility-unicode/tree/9.1.5"
+                "source": "https://github.com/neos/utility-unicode/tree/9.1.7"
             },
             "funding": [
                 {
@@ -6260,20 +6304,21 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-09-01T10:50:16+00:00"
+            "time": "2026-09-01T10:50:16+00:00",
+            "published-time": "2026-12-01T09:40:59+00:00"
         },
         {
             "name": "neos/workspace-ui",
-            "version": "9.1.10",
+            "version": "9.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/workspace-ui.git",
-                "reference": "e69ec808abec6b6ea4da093388a06f4f4371ce01"
+                "reference": "2cd715ecf6f4450c6a59a02bd3246ed4ec8ca9e5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neos/workspace-ui/zipball/e69ec808abec6b6ea4da093388a06f4f4371ce01",
-                "reference": "e69ec808abec6b6ea4da093388a06f4f4371ce01",
+                "url": "https://api.github.com/repos/neos/workspace-ui/zipball/2cd715ecf6f4450c6a59a02bd3246ed4ec8ca9e5",
+                "reference": "2cd715ecf6f4450c6a59a02bd3246ed4ec8ca9e5",
                 "shasum": ""
             },
             "require": {
@@ -6339,7 +6384,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-10-05T13:24:34+00:00"
+            "time": "2026-12-01T09:21:27+00:00",
+            "published-time": "2026-12-01T09:58:33+00:00"
         },
         {
             "name": "osteopathieinbalance/site",
@@ -10473,16 +10519,16 @@
         },
         {
             "name": "neos/buildessentials",
-            "version": "9.1.x-dev",
+            "version": "9.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/BuildEssentials.git",
-                "reference": "1b0d76b77d17379cc1d84280a6c8a8380ad44e1d"
+                "reference": "ef77217d13e366122c91850232e72dcb429f857b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neos/BuildEssentials/zipball/1b0d76b77d17379cc1d84280a6c8a8380ad44e1d",
-                "reference": "1b0d76b77d17379cc1d84280a6c8a8380ad44e1d",
+                "url": "https://api.github.com/repos/neos/BuildEssentials/zipball/ef77217d13e366122c91850232e72dcb429f857b",
+                "reference": "ef77217d13e366122c91850232e72dcb429f857b",
                 "shasum": ""
             },
             "require": {
@@ -10509,7 +10555,7 @@
             "description": "Neos Flow Build Toolchain Essentials",
             "support": {
                 "issues": "https://github.com/neos/BuildEssentials/issues",
-                "source": "https://github.com/neos/BuildEssentials/tree/9.0.0-beta11"
+                "source": "https://github.com/neos/BuildEssentials/tree/9.1.3"
             },
             "funding": [
                 {
@@ -10517,11 +10563,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2024-06-10T13:12:04+00:00"
+            "time": "2026-08-13T14:43:29+00:00",
+            "published-time": "2026-08-18T15:17:43+00:00"
         },
         {
             "name": "neos/kickstarter",
-            "version": "9.1.5",
+            "version": "9.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/kickstart.git",
@@ -10556,7 +10603,7 @@
             ],
             "description": "A simple generator for controller and views.",
             "support": {
-                "source": "https://github.com/neos/kickstart/tree/9.1.5"
+                "source": "https://github.com/neos/kickstart/tree/9.1.7"
             },
             "funding": [
                 {
@@ -10564,7 +10611,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-24T15:42:58+00:00"
+            "time": "2026-08-24T15:42:58+00:00",
+            "published-time": "2026-12-01T09:39:54+00:00"
         },
         {
             "name": "neos/neos-setup",
@@ -10607,7 +10655,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2025-12-12T10:39:39+00:00"
+            "time": "2025-12-12T10:39:39+00:00",
+            "published-time": "2025-12-12T10:40:52+00:00"
         },
         {
             "name": "neos/setup",
@@ -10652,11 +10701,12 @@
                     "type": "custom"
                 }
             ],
-            "time": "2025-11-09T11:36:47+00:00"
+            "time": "2025-11-09T11:36:47+00:00",
+            "published-time": "2025-11-09T11:39:34+00:00"
         },
         {
             "name": "neos/site-kickstarter",
-            "version": "9.1.10",
+            "version": "9.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neos/neos-kickstarter.git",
@@ -10767,7 +10817,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-08-21T14:47:03+00:00"
+            "time": "2026-08-21T14:47:03+00:00",
+            "published-time": "2026-12-01T09:58:11+00:00"
         },
         {
             "name": "nikic/php-parser",
@@ -12447,5 +12498,5 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
