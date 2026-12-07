@@ -528,6 +528,8 @@ SQL
     # Fremdschlüssel auf die Ressourcen-Tabelle (Asset, Thumbnail, …): verweist etwas auf
     # einen der Einträge, nicht löschen (die Datenbank würde es ohnehin ablehnen)
     REFERENCED=0
+    # Kein `done < <(…)`: auf manchen Shared-Hostings fehlt /dev/fd („/dev/fd/63: No such file", 04./07.12.2026)
+    FK_ROWS=$(mysql_query "SELECT table_name, column_name FROM information_schema.key_column_usage WHERE referenced_table_schema = DATABASE() AND referenced_table_name = 'neos_flow_resourcemanagement_persistentresource'")
     while IFS=$'\t' read -r ref_table ref_column; do
       [[ -z "$ref_table" ]] && continue
       n=$(mysql_query "SELECT COUNT(*) FROM \`$ref_table\` WHERE \`$ref_column\` IN ($ID_LIST)")
@@ -535,7 +537,7 @@ SQL
         warn "$n Verweis(e) aus $ref_table.$ref_column"
         REFERENCED=$((REFERENCED + n))
       fi
-    done < <(mysql_query "SELECT table_name, column_name FROM information_schema.key_column_usage WHERE referenced_table_schema = DATABASE() AND referenced_table_name = 'neos_flow_resourcemanagement_persistentresource'")
+    done <<<"$FK_ROWS"
     if [[ $REFERENCED -gt 0 ]]; then
       warn "Angreifer-Einträge werden noch verwendet — nicht gelöscht. Erst die Assets in der Medienverwaltung entfernen, dann erneut laufen lassen."
     elif confirm "Datenbank sichern und ${#ATTACK_IDS[@]} Angreifer-Einträge (ohne Datei, ohne Verweise) löschen?"; then
