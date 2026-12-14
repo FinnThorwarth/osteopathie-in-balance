@@ -1,0 +1,105 @@
+##
+# Markdown-Fassung der Teamseite und der Profilseiten (siehe Markdown.fusion)
+##
+
+# Teamseite: Einleitung, Liste der Teammitglieder mit Position und Standorten, Öffnungszeiten
+prototype(Thorwarth.BaseSite:Document.TeamPage.Markdown) < prototype(Thorwarth.BaseSite:Markdown.Document) {
+    before = Thorwarth.BaseSite:Markdown.RichText {
+        value = ${q(documentNode).property('intro')}
+    }
+
+    after = Neos.Fusion:Component {
+        members = Neos.Fusion:Loop {
+            items = ${q(documentNode).children('[instanceof Thorwarth.BaseSite:Document.TeamMember]').get()}
+            itemName = 'member'
+            itemRenderer = Neos.Fusion:Value {
+                @context.memberUri = Thorwarth.BaseSite:Markdown.NodeUri {
+                    node = ${member}
+                }
+                @context.places = ${Array.join(Array.map(q(member).referenceNodes('locations').get(), location => String.stripTags(q(location).property('name') || '')), ', ')}
+                value = ${'- ' + Markdown.link(Markdown.escape(q(member).property('title')), memberUri) + (q(member).property('role') ? ': ' + Markdown.escape(q(member).property('role')) : '') + (places ? ' (' + Markdown.escape(places) + ')' : '')}
+            }
+            @glue = ${String.chr(10)}
+        }
+        locations = Thorwarth.BaseSite:Markdown.TeamLocations {
+            headline = ${q(documentNode).property('locationsHeadline')}
+            locations = ${q(Neos.Node.nearestContentCollection(documentNode, 'locations')).children('[instanceof Thorwarth.BaseSite:Content.TeamLocation]').get()}
+        }
+
+        renderer = ${Markdown.join([
+            props.members ? Markdown.join([Markdown.heading(2, 'Team'), props.members]) : '',
+            props.locations
+        ])}
+    }
+}
+
+# Profilseite: Porträt, Berufsbezeichnung, Standorte, Kurzprofil, Schwerpunkte, Lebenslauf, Qualifikationen
+prototype(Thorwarth.BaseSite:Document.TeamMember.Markdown) < prototype(Thorwarth.BaseSite:Markdown.Document) {
+    before = Neos.Fusion:Component {
+        locations = ${q(documentNode).referenceNodes('locations').get()}
+        cv = ${q(Neos.Node.nearestContentCollection(documentNode, 'cv')).children('[instanceof Thorwarth.BaseSite:Content.TeamCvEntry]').get()}
+        workingHours = ${q(Neos.Node.nearestContentCollection(documentNode, 'workingHours')).children('[instanceof Thorwarth.BaseSite:Content.TeamTimeRow]').get()}
+        image = Thorwarth.BaseSite:Markdown.Image {
+            image = ${q(documentNode).property('image')}
+            alternativeText = ${q(documentNode).property('imageAlt') || q(documentNode).property('title')}
+            maximumWidth = 600
+        }
+        teaser = Thorwarth.BaseSite:Markdown.RichText {
+            value = ${q(documentNode).property('teaser')}
+        }
+        focus = Thorwarth.BaseSite:Markdown.RichText {
+            value = ${q(documentNode).property('focus')}
+        }
+        qualifications = Thorwarth.BaseSite:Markdown.RichText {
+            value = ${q(documentNode).property('qualifications')}
+        }
+
+        renderer = ${Markdown.join([
+            props.image,
+            Markdown.definitionList({
+                'Berufsbezeichnung': Markdown.inline(q(documentNode).property('jobTitle') || q(documentNode).property('role')),
+                'Standorte': Markdown.escape(Array.join(Array.map(props.locations, location => String.stripTags(q(location).property('name') || '')), ', '))
+            }),
+            props.teaser,
+            props.focus ? Markdown.join([Markdown.heading(2, 'Schwerpunkte'), props.focus]) : '',
+            props.cv ? Markdown.join([Markdown.heading(2, 'Lebenslauf'), Markdown.list(Array.map(props.cv, entry => '**' + Markdown.inline(q(entry).property('date')) + '** ' + Markdown.inline(q(entry).property('title')) + (q(entry).property('text') ? ' – ' + Markdown.inline(q(entry).property('text')) : '')))]) : '',
+            props.qualifications ? Markdown.join([Markdown.heading(2, Markdown.inline(q(documentNode).property('qualificationsHeadline') || 'Qualifikationen und Fortbildungen')), props.qualifications]) : '',
+            props.workingHours ? Markdown.join([Markdown.heading(2, 'Behandlungszeiten'), Markdown.list(Array.map(props.workingHours, row => (q(row).referenceNodes('location').count() > 0 ? Markdown.inline(q(row).referenceNodes('location').property('name')) + ', ' : '') + Markdown.inline(q(row).property('days')) + ': ' + Markdown.inline(q(row).property('time')) + (q(row).property('note') ? ' (' + Markdown.inline(q(row).property('note')) + ')' : '')))]) : ''
+        ])}
+    }
+
+    after = Thorwarth.BaseSite:Markdown.TeamLocations {
+        headline = ${q(documentNode).parent().property('locationsHeadline')}
+        locations = ${q(documentNode).referenceNodes('locations').get()}
+    }
+}
+
+# Standorte mit Adresse, Öffnungszeiten, Anfahrt und Terminbuchung
+prototype(Thorwarth.BaseSite:Markdown.TeamLocations) < prototype(Neos.Fusion:Component) {
+    locations = ${[]}
+    headline = ''
+
+    renderer = Neos.Fusion:Map {
+        items = ${props.locations}
+        itemName = 'location'
+        itemRenderer = Neos.Fusion:Value {
+            @context.rows = ${q(Neos.Node.nearestContentCollection(location, 'hours')).children('[instanceof Thorwarth.BaseSite:Content.TeamTimeRow]').get()}
+            value = ${Markdown.join([
+                Markdown.heading(3, Markdown.inline(q(location).property('name'))),
+                Markdown.inline(q(location).property('address')),
+                q(location).property('directions') ? Markdown.fromHtml(q(location).property('directions'), 4) : '',
+                Markdown.list(Array.map(rows, row => Markdown.inline(q(row).property('days')) + ': ' + Markdown.inline(q(row).property('time')) + (q(row).property('note') ? ' (' + Markdown.inline(q(row).property('note')) + ')' : ''))),
+                Markdown.list([
+                    q(location).property('mapUrl') ? Markdown.link('Anfahrt mit Google Maps', q(location).property('mapUrl')) : '',
+                    q(location).property('bookingUrl') ? Markdown.link('Termin buchen (Doctolib)', q(location).property('bookingUrl')) : ''
+                ])
+            ])}
+        }
+        @process.join = ${value ? Markdown.join(Array.concat([Markdown.heading(2, props.headline || 'Öffnungszeiten & Anfahrt')], value)) : ''}
+    }
+}
+
+# Profilseiten zeigen Standorte und Kolleginnen/Kollegen der Teamseite: auch bei Änderungen dort neu rendern
+prototype(Thorwarth.BaseSite:Markdown.Response) {
+    @cache.entryTags.teamPage = ${q(documentNode).is('[instanceof Thorwarth.BaseSite:Document.TeamMember]') ? Neos.Caching.descendantOfTag(q(documentNode).parent().get(0)) : Neos.Caching.nodeTag(documentNode)}
+}

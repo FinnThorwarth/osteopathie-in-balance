@@ -1,0 +1,45 @@
+##
+# Lebenslauf-Eintrag eines Teammitglieds (Zeitraum, Station, Beschreibung) für den Zeitstrahl.
+##
+'Thorwarth.BaseSite:Content.TeamCvEntry':
+  superTypes:
+    'Neos.Neos:Content': true
+  ui:
+    label: 'Lebenslauf-Eintrag'
+    icon: 'icon-graduation-cap'
+    group: 'structure'
+  label: "${(node.properties.date ? node.properties.date + ': ' : '') + (node.properties.title || 'Lebenslauf-Eintrag')}"
+  options:
+    fusion:
+      prototypeGenerator: null
+  properties:
+    date:
+      type: string
+      ui:
+        inlineEditable: true
+        inline:
+          editorOptions:
+            placeholder: 'Zeitraum, z. B. 2024–2026'
+            autoparagraph: false
+            formatting: []
+    title:
+      type: string
+      ui:
+        inlineEditable: true
+        inline:
+          editorOptions:
+            placeholder: 'Station, z. B. Masterstudium Osteopathie (M.Sc.)'
+            autoparagraph: false
+            formatting: []
+    text:
+      type: string
+      ui:
+        inlineEditable: true
+        inline:
+          editorOptions:
+            placeholder: 'Beschreibung (optional)'
+            autoparagraph: false
+            formatting:
+              strong: true
+              em: true
+              a: true

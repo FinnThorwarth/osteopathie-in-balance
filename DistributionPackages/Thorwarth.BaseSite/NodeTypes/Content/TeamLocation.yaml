@@ -1,0 +1,84 @@
+##
+# Standort der Teamseite: Name, Adresse, Öffnungszeiten (Zeitzeilen), Anfahrt und Buchungslink.
+# Teammitglieder verweisen per Referenz "locations" auf diese Elemente.
+##
+'Thorwarth.BaseSite:Content.TeamLocation':
+  superTypes:
+    'Neos.Neos:Content': true
+  ui:
+    label: 'Standort'
+    icon: 'icon-map-marker'
+    group: 'structure'
+    inspector:
+      groups:
+        location:
+          label: 'Standort'
+          icon: 'icon-map-marker'
+          position: 5
+  label: "${'Standort' + (node.properties.name ? ' (' + node.properties.name + ')' : '')}"
+  options:
+    fusion:
+      prototypeGenerator: null
+
+  childNodes:
+    hours:
+      type: 'Neos.Neos:ContentCollection'
+      constraints:
+        nodeTypes:
+          '*': false
+          'Thorwarth.BaseSite:Content.TeamTimeRow': true
+          'Thorwarth.BaseSite:Content.TeamWorkingTime': false
+
+  properties:
+    name:
+      type: string
+      ui:
+        label: 'Name'
+        reloadIfChanged: true
+        inlineEditable: true
+        inline:
+          editorOptions:
+            placeholder: 'Standort, z. B. Gräfelfing'
+            autoparagraph: false
+            formatting: []
+    address:
+      type: string
+      ui:
+        label: 'Adresse'
+        inlineEditable: true
+        inline:
+          editorOptions:
+            placeholder: 'Straße, PLZ Ort'
+            autoparagraph: false
+            formatting: []
+    directions:
+      type: string
+      ui:
+        label: 'Anfahrtshinweise'
+        inlineEditable: true
+        inline:
+          editorOptions:
+            placeholder: 'Anfahrtshinweise (optional), z. B. Etage, Aufzug, Parken, Haltestelle'
+            autoparagraph: true
+            formatting:
+              strong: true
+              p: true
+              ul: true
+    mapUrl:
+      type: string
+      ui:
+        label: 'Anfahrt (Google-Maps-Link)'
+        inspector:
+          group: 'location'
+          position: 10
+          editorOptions:
+            placeholder: 'https://maps.google.com/…'
+    bookingUrl:
+      type: string
+      ui:
+        label: 'Terminbuchung (Doctolib-Link)'
+        inspector:
+          group: 'location'
+          position: 20
+          editorOptions:
+            placeholder: 'https://www.doctolib.de/…'

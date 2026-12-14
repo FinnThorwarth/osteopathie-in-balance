@@ -1,0 +1,190 @@
+##
+# Teammitglied: Profilseite einer Person unterhalb der Teamseite (Kurzporträt, Schwerpunkte,
+# Lebenslauf als Zeitstrahl, Qualifikationen, Arbeitszeiten, Standorte mit Öffnungszeiten).
+# Kann nur unter einer Teamseite angelegt werden.
+##
+'Thorwarth.BaseSite:Document.TeamMember':
+  superTypes:
+    'Thorwarth.BaseSite:Document.AbstractPage': true
+    'Thorwarth.BaseSite:Constraint.Document.Restricted': true
+  ui:
+    label: 'Teammitglied'
+    icon: 'icon-user'
+    position: 210
+    help:
+      message: 'Profilseite einer Person. Erscheint automatisch in der Übersicht der Teamseite.'
+    creationDialog:
+      elements:
+        title:
+          type: string
+          ui:
+            label: 'Name'
+            editor: 'Neos.Neos/Inspector/Editors/TextFieldEditor'
+          validation:
+            'Neos.Neos/Validation/NotEmptyValidator': []
+    inspector:
+      groups:
+        person:
+          label: 'Person'
+          icon: 'icon-user'
+          position: 5
+        booking:
+          label: 'Terminbuchung'
+          icon: 'icon-calendar'
+          position: 6
+
+  constraints:
+    nodeTypes:
+      '*': false
+
+  childNodes:
+    cv:
+      type: 'Neos.Neos:ContentCollection'
+      constraints:
+        nodeTypes:
+          '*': false
+          'Thorwarth.BaseSite:Content.TeamCvEntry': true
+    workingHours:
+      type: 'Neos.Neos:ContentCollection'
+      constraints:
+        nodeTypes:
+          '*': false
+          'Thorwarth.BaseSite:Content.TeamWorkingTime': true
+
+  properties:
+    hiddenInMenu:
+      defaultValue: true
+
+    role:
+      type: string
+      ui:
+        label: 'Position (Teamübersicht)'
+        reloadIfChanged: true
+        inspector:
+          group: 'person'
+          position: 10
+          editorOptions:
+            placeholder: 'z. B. Osteopathin & Heilpraktikerin'
+        help:
+          message: 'Kurze Angabe unter dem Namen in der Teamübersicht.'
+
+    jobTitle:
+      type: string
+      ui:
+        label: 'Berufsbezeichnung (Profilseite)'
+        inlineEditable: true
+        inline:
+          editorOptions:
+            placeholder: 'Ausführliche Berufsbezeichnung, z. B. Osteopathin (M.Sc.) und Heilpraktikerin'
+            autoparagraph: false
+            formatting: []
+
+    image:
+      type: 'Neos\Media\Domain\Model\ImageInterface'
+      ui:
+        label: 'Porträt'
+        reloadIfChanged: true
+        inspector:
+          group: 'person'
+          position: 20
+          editorOptions:
+            features:
+              crop: true
+            crop:
+              aspectRatio:
+                options:
+                  square:
+                    width: 1
+                    height: 1
+                    label: 'Quadrat'
+        help:
+          message: 'Ohne Bild erscheinen die Initialen.'
+
+    imageAlt:
+      type: string
+      ui:
+        label: 'Alternativtext Porträt'
+        inspector:
+          group: 'person'
+          position: 30
+          editorOptions:
+            placeholder: 'Leer = „Porträt von <Name>“'
+
+    teaser:
+      type: string
+      ui:
+        inlineEditable: true
+        inline:
+          editorOptions:
+            placeholder: 'Kurzporträt der Person'
+            formatting:
+              strong: true
+              em: true
+              a: true
+              p: true
+
+    focus:
+      type: string
+      ui:
+        inlineEditable: true
+        inline:
+          editorOptions:
+            placeholder: 'Behandlungsschwerpunkte'
+            formatting:
+              strong: true
+              em: true
+              a: true
+              p: true
+              ul: true
+
+    qualificationsHeadline:
+      type: string
+      defaultValue: 'Qualifikationen und Fortbildungen'
+      ui:
+        inlineEditable: true
+        inline:
+          editorOptions:
+            placeholder: 'Überschrift, z. B. Qualifikationen und Mitgliedschaften'
+            autoparagraph: false
+            formatting: []
+
+    qualifications:
+      type: string
+      ui:
+        inlineEditable: true
+        inline:
+          editorOptions:
+            placeholder: 'Qualifikationen und Fortbildungen als Liste'
+            formatting:
+              strong: true
+              em: true
+              a: true
+              p: true
+              ul: true
+
+    bookingUrl:
+      type: string
+      ui:
+        label: 'Eigener Buchungslink'
+        inspector:
+          group: 'booking'
+          position: 10
+          editorOptions:
+            placeholder: 'https://www.doctolib.de/…'
+        help:
+          message: 'Leer = Buchungslinks der zugeordneten Standorte.'
+
+    # Referenz auf Standort-Elemente der Teamseite (Filter, Standortangabe, Öffnungszeiten, Buchung)
+    locations:
+      type: references
+      ui:
+        label: 'Standorte'
+        reloadIfChanged: true
+        inspector:
+          group: 'person'
+          position: 15
+          editor: 'Neos.Neos/Inspector/Editors/ReferencesEditor'
+          editorOptions:
+            nodeTypes: ['Thorwarth.BaseSite:Content.TeamLocation']
+            placeholder: 'Standort suchen, z. B. „Gräfelfing“'
+            threshold: 2

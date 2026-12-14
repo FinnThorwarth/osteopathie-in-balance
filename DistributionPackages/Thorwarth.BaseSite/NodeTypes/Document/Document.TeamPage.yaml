@@ -1,0 +1,74 @@
+##
+# Teamseite: Übersicht aller Teammitglieder mit Standortfilter, darunter Öffnungszeiten und Anfahrt.
+# Jede Person ist eine Unterseite vom Typ "Teammitglied"; die Standorte werden auf dieser Seite
+# in der Collection "locations" gepflegt und den Personen per Referenz zugeordnet.
+##
+'Thorwarth.BaseSite:Document.TeamPage':
+  superTypes:
+    'Thorwarth.BaseSite:Document.AbstractPage': true
+  ui:
+    label: 'Teamseite'
+    icon: 'icon-users'
+    position: 200
+    help:
+      message: 'Teamübersicht mit Standortfilter, Öffnungszeiten und Anfahrt. Personen als Unterseiten vom Typ „Teammitglied“ anlegen, Standorte unten auf der Seite pflegen.'
+    inspector:
+      groups:
+        team:
+          label: 'Team'
+          icon: 'icon-users'
+          position: 5
+
+  childNodes:
+    locations:
+      type: 'Neos.Neos:ContentCollection'
+      constraints:
+        nodeTypes:
+          '*': false
+          'Thorwarth.BaseSite:Content.TeamLocation': true
+
+  constraints:
+    nodeTypes:
+      '*': false
+      'Thorwarth.BaseSite:Document.TeamMember': true
+
+  properties:
+    intro:
+      type: string
+      ui:
+        inlineEditable: true
+        inline:
+          editorOptions:
+            placeholder: 'Optionaler Einleitungstext'
+            formatting:
+              strong: true
+              em: true
+              a: true
+              p: true
+              h2: false
+              h3: false
+              ul: false
+              ol: false
+
+    showLocationFilter:
+      type: boolean
+      defaultValue: true
+      ui:
+        label: 'Standortfilter anzeigen'
+        reloadIfChanged: true
+        inspector:
+          group: 'team'
+          position: 10
+        help:
+          message: 'Der Filter erscheint nur, wenn mindestens zwei Standorte gepflegt sind.'
+
+    locationsHeadline:
+      type: string
+      defaultValue: 'Öffnungszeiten & Anfahrt'
+      ui:
+        inlineEditable: true
+        inline:
+          editorOptions:
+            placeholder: 'Überschrift über den Standorten'
+            autoparagraph: false
+            formatting: []

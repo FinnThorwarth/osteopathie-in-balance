@@ -1,0 +1,72 @@
+##
+# Teamseite: Überschrift, Standortfilter, Karten aller Teammitglieder (Unterseiten), darunter
+# Öffnungszeiten und Anfahrt der Standorte (Collection "locations") und der freie Inhalt ("main").
+##
+prototype(Thorwarth.BaseSite:Document.TeamPage) < prototype(Thorwarth.BaseSite:Document.AbstractPage) {
+    # Pfad zuerst leeren, sonst vermischen sich die Pfad-Einstellungen aus AbstractPage mit dem Prototyp
+    body.content >
+    body.content = Thorwarth.BaseSite:Component.Team.Overview
+}
+
+prototype(Thorwarth.BaseSite:Component.Team.Overview) < prototype(Neos.Fusion:Component) {
+    title = ${q(documentNode).property('title')}
+    intro = ${q(documentNode).property('intro')}
+    members = ${q(documentNode).children('[instanceof Thorwarth.BaseSite:Document.TeamMember]').get()}
+    locations = ${q(Neos.Node.nearestContentCollection(documentNode, 'locations')).children('[instanceof Thorwarth.BaseSite:Content.TeamLocation]').get()}
+    showFilter = ${q(documentNode).property('showLocationFilter') && Array.length(this.locations) > 1}
+    isEdit = ${renderingMode.isEdit}
+
+    renderer = afx`
+        <div class="team team-overview" data-team-overview>
+            <div class="team-opening">
+                <Thorwarth.BaseSite:Component.Team.Waves />
+                <h1>{props.title}</h1>
+                <div @if={props.intro || props.isEdit} class="team-intro">
+                    <Neos.Neos:Editable property="intro" />
+                </div>
+                <div @if={props.showFilter} class="team-filters" role="group" aria-label="Nach Standort filtern">
+                    <button type="button" data-team-filter="all" aria-pressed="true">Alle<span> Standorte</span></button>
+                    <Neos.Fusion:Loop items={props.locations} itemName="location">
+                        <button type="button" data-team-filter={location.aggregateId.value} aria-pressed="false">{q(location).property('name')}</button>
+                    </Neos.Fusion:Loop>
+                </div>
+                <a @if={props.locations} class="team-hours-jump" href="#standorte">
+                    <Thorwarth.BaseSite:Component.Team.Icon name="calendar" />{q(documentNode).property('locationsHeadline') || 'Öffnungszeiten & Anfahrt'}
+                </a>
+            </div>
+
+            <p class="team-sr" role="status" data-team-status></p>
+
+            <section class="team-people" aria-label="Praxisteam">
+                <Neos.Fusion:Loop items={props.members} itemName="member">
+                    <Thorwarth.BaseSite:Component.Team.Card member={member} />
+                </Neos.Fusion:Loop>
+            </section>
+            <p @if={!props.members && props.isEdit} class="team-edit-hint">
+                Noch keine Teammitglieder: Personen als Unterseiten vom Typ „Teammitglied“ anlegen.
+            </p>
+
+            <section @if={props.locations || props.isEdit} id="standorte" class="team-practices" aria-labelledby="team-hours-title">
+                <h2 id="team-hours-title"><Neos.Neos:Editable property="locationsHeadline" block={false} /></h2>
+                <p @if={props.isEdit && !props.locations} class="team-edit-hint">
+                    Standorte über „Inhalt einfügen“ → „Standort“ anlegen.
+                </p>
+                <Neos.Neos:ContentCollection nodePath="locations" attributes.class="team-practice-list" />
+            </section>
+
+            <Neos.Neos:ContentCollection nodePath="main" />
+        </div>
+    `
+
+    # Karten (Unterseiten) und Standorte liegen unterhalb der Teamseite: bei jeder Änderung neu rendern
+    @cache {
+        mode = 'cached'
+        entryIdentifier {
+            node = ${Neos.Caching.entryIdentifierForNode(documentNode)}
+        }
+        entryTags {
+            1 = ${Neos.Caching.nodeTag(documentNode)}
+            2 = ${Neos.Caching.descendantOfTag(documentNode)}
+        }
+    }
+}

@@ -1,0 +1,147 @@
+##
+# Profilseite eines Teammitglieds: Kurzprofil mit Terminbuchung, Schwerpunkte, Lebenslauf,
+# Qualifikationen, persönliche Behandlungszeiten, Standorte und die Kolleginnen und Kollegen.
+##
+prototype(Thorwarth.BaseSite:Document.TeamMember) < prototype(Thorwarth.BaseSite:Document.AbstractPage) {
+    head.teamMemberStructuredData = Thorwarth.BaseSite:Component.Team.PersonStructuredData
+    # Pfad zuerst leeren, sonst vermischen sich die Pfad-Einstellungen aus AbstractPage mit dem Prototyp
+    body.content >
+    body.content = Thorwarth.BaseSite:Component.Team.Profile
+}
+
+prototype(Thorwarth.BaseSite:Component.Team.Profile) < prototype(Neos.Fusion:Component) {
+    teamPage = ${q(documentNode).parent().get(0)}
+    teamTitle = ${q(this.teamPage).property('title')}
+    teamUri = Neos.Neos:NodeUri {
+        node = ${q(documentNode).parent().get(0)}
+    }
+    name = ${q(documentNode).property('title')}
+    jobTitle = ${q(documentNode).property('jobTitle')}
+    focus = ${q(documentNode).property('focus')}
+    qualifications = ${q(documentNode).property('qualifications')}
+    locations = ${q(documentNode).referenceNodes('locations').get()}
+    locationNames = ${Array.join(Array.map(this.locations, location => String.stripTags(q(location).property('name') || '')), ' · ')}
+    cvEntries = ${q(Neos.Node.nearestContentCollection(documentNode, 'cv')).children('[instanceof Thorwarth.BaseSite:Content.TeamCvEntry]').get()}
+    workingHours = ${q(Neos.Node.nearestContentCollection(documentNode, 'workingHours')).children('[instanceof Thorwarth.BaseSite:Content.TeamTimeRow]').get()}
+    colleagues = ${Array.filter(q(this.teamPage).children('[instanceof Thorwarth.BaseSite:Document.TeamMember]').get(), colleague => colleague.aggregateId.value != documentNode.aggregateId.value)}
+    isEdit = ${renderingMode.isEdit}
+
+    renderer = afx`
+        <div class="team team-profile">
+            <nav class="team-crumb" aria-label="Brotkrumen">
+                <a href={props.teamUri}>{props.teamTitle}</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">{props.name}</span>
+            </nav>
+
+            <section class="team-summary" aria-label="Kurzprofil">
+                <Thorwarth.BaseSite:Component.Team.Portrait member={documentNode} />
+                <div class="team-summary__copy">
+                    <h1><Neos.Neos:Editable property="title" block={false} /></h1>
+                    <p @if={props.jobTitle || props.isEdit} class="team-title">
+                        <Neos.Neos:Editable property="jobTitle" block={false} />
+                    </p>
+                    <p @if={props.locationNames} class="team-location">
+                        <Thorwarth.BaseSite:Component.Team.Icon name="pin" />{props.locationNames}
+                    </p>
+                    <div @if={props.workingHours || props.isEdit} class="team-person-hours" id="behandlungszeiten">
+                        <h2 class="team-sr">Behandlungszeiten</h2>
+                        <p @if={props.isEdit && !props.workingHours} class="team-edit-hint">
+                            Optional: persönliche Behandlungszeiten als „Behandlungszeit“ anlegen und im Inspector einem Standort zuordnen. Ohne Einträge bleibt dieser Bereich auf der Website leer.
+                        </p>
+                        <Neos.Neos:ContentCollection nodePath="workingHours" tagName="dl" attributes.class="team-hours team-hours--person" />
+                    </div>
+                    <div class="team-bio"><Neos.Neos:Editable property="teaser" /></div>
+                    <div class="team-actions">
+                        <Thorwarth.BaseSite:Component.Team.Booking member={documentNode} locations={props.locations} />
+                        <a @if={props.cvEntries} class="team-textlink" href="#lebenslauf">Zum Lebenslauf</a>
+                        <a @if={!props.cvEntries && props.locations} class="team-textlink" href="#standorte">Zur Anfahrt</a>
+                    </div>
+                </div>
+            </section>
+
+            <section @if={props.focus || props.isEdit} class="team-info" id="schwerpunkte">
+                <h2>Schwerpunkte</h2>
+                <div class="team-text"><Neos.Neos:Editable property="focus" /></div>
+            </section>
+
+            <section @if={props.cvEntries || props.isEdit} class="team-info" id="lebenslauf">
+                <h2>Lebenslauf</h2>
+                <Neos.Neos:ContentCollection nodePath="cv" tagName="ol" attributes.class="team-timeline" />
+            </section>
+
+            <section @if={props.qualifications || props.isEdit} class="team-info" id="qualifikationen">
+                <h2><Neos.Neos:Editable property="qualificationsHeadline" block={false} /></h2>
+                <div class="team-text"><Neos.Neos:Editable property="qualifications" /></div>
+            </section>
+
+            <section @if={props.locations} class="team-practices" id="standorte" aria-labelledby="team-hours-title">
+                <h2 id="team-hours-title">{q(props.teamPage).property('locationsHeadline') || 'Öffnungszeiten & Anfahrt'}</h2>
+                <div class="team-practice-list">
+                    <Neos.Fusion:Loop items={props.locations} itemName="location">
+                        <Thorwarth.BaseSite:Component.Team.LocationFromNode location={location} />
+                    </Neos.Fusion:Loop>
+                </div>
+            </section>
+
+            <section @if={props.colleagues} class="team-info team-colleagues">
+                <h2><a href={props.teamUri}>{props.teamTitle}</a></h2>
+                <div class="team-others">
+                    <Neos.Fusion:Loop items={props.colleagues} itemName="colleague">
+                        <Neos.Neos:NodeLink node={colleague}>
+                            <Thorwarth.BaseSite:Component.Team.Portrait member={colleague} decorative={true} maximumWidth={160} />
+                            {q(colleague).property('title')}
+                        </Neos.Neos:NodeLink>
+                    </Neos.Fusion:Loop>
+                </div>
+            </section>
+
+            <Neos.Neos:ContentCollection nodePath="main" />
+        </div>
+    `
+
+    # Standorte und Kolleginnen/Kollegen liegen unter der Teamseite: bei Änderungen dort neu rendern
+    @cache {
+        mode = 'cached'
+        entryIdentifier {
+            node = ${Neos.Caching.entryIdentifierForNode(documentNode)}
+        }
+        entryTags {
+            1 = ${Neos.Caching.nodeTag(documentNode)}
+            2 = ${Neos.Caching.descendantOfTag(q(documentNode).parent().get(0))}
+        }
+    }
+}
+
+# Strukturierte Daten (schema.org Person) für die Profilseite
+prototype(Thorwarth.BaseSite:Component.Team.PersonStructuredData) < prototype(Neos.Fusion:Component) {
+    name = ${q(documentNode).property('title')}
+    jobTitle = ${String.stripTags(q(documentNode).property('jobTitle') || q(documentNode).property('role') || '')}
+    description = ${String.trim(String.stripTags(q(documentNode).property('teaser') || ''))}
+    image = ${q(documentNode).property('image')}
+    imageUri = Neos.Neos:ImageUri {
+        asset = ${q(documentNode).property('image')}
+        maximumWidth = 800
+        absolute = true
+        @if.hasImage = ${q(documentNode).property('image') ? true : false}
+    }
+    pageUri = Neos.Neos:NodeUri {
+        node = ${documentNode}
+        absolute = true
+    }
+    places = ${Array.map(q(documentNode).referenceNodes('locations').get(), location => String.stripTags(q(location).property('name') || ''))}
+
+    renderer = afx`
+        <script type="application/ld+json">{Json.stringify(Array.filter({
+            '@context': 'https://schema.org',
+            '@type': 'Person',
+            'name': props.name,
+            'jobTitle': props.jobTitle,
+            'description': props.description,
+            'image': props.imageUri,
+            'url': props.pageUri,
+            'workLocation': Array.map(props.places, place => {'@type': 'Place', 'name': place}),
+            'worksFor': {'@type': 'MedicalBusiness', 'name': 'Osteopathie in Balance'}
+        }))}</script>
+    `
+}

@@ -1,5 +1,6 @@
 import { createApp } from 'vue'
 import '../Styles/app.css'
+import '../Styles/team.css'
 
 // Import GLightbox for gallery lightbox functionality
 import GLightbox from 'glightbox'
@@ -16,8 +17,11 @@ import TeamCarousel from './components/TeamCarousel.vue'
 // Conversion-Tracking (Telefon, E-Mail, Route, Doctolib) und WebMCP-Tools für KI-Agenten im Browser
 import { initClickTracking } from './tracking.js'
 import { registerWebMcpTools } from './webmcp.js'
+// Teamseiten: Standortfilter und Standortauswahl für die Terminbuchung
+import { initTeam } from './team.js'
 
 initClickTracking()
+initTeam()
 if (navigator.modelContext || document.modelContext) {
 	registerWebMcpTools()
 }

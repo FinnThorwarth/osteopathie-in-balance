@@ -1,0 +1,29 @@
+##
+# Persönliche Behandlungszeit einer Person: eine Zeitzeile, optional einem Standort der Teamseite
+# zugeordnet. Mit Standort erscheint sie auf der Karte nur, solange der Filter "Alle" oder dieser
+# Standort aktiv ist; ohne Standort gilt sie für alle Standorte.
+##
+'Thorwarth.BaseSite:Content.TeamWorkingTime':
+  superTypes:
+    'Thorwarth.BaseSite:Content.TeamTimeRow': true
+  ui:
+    label: 'Behandlungszeit'
+    icon: 'icon-user-clock'
+    inspector:
+      groups:
+        workingTime:
+          label: 'Behandlungszeit'
+          icon: 'icon-user-clock'
+  label: "${(node.properties.days || 'Behandlungszeit') + (node.properties.time ? ': ' + node.properties.time : '')}"
+  properties:
+    location:
+      type: reference
+      ui:
+        label: 'Standort'
+        reloadIfChanged: true
+        inspector:
+          group: 'workingTime'
+          editorOptions:
+            nodeTypes: ['Thorwarth.BaseSite:Content.TeamLocation']
+            threshold: 2
+            placeholder: 'Ohne Standort: gilt für alle Standorte'

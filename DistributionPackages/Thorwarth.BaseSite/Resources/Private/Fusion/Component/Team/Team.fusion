@@ -1,0 +1,234 @@
+##
+# Bausteine der Teamseite (Document.TeamPage) und der Profilseiten (Document.TeamMember).
+# Gestaltung: Styles/team.css, Standortfilter und Buchungsdialog: JavaScript/team.js
+##
+
+# Linien-Icons (Stecknadel, Kalender) in Textfarbe
+prototype(Thorwarth.BaseSite:Component.Team.Icon) < prototype(Neos.Fusion:Component) {
+    name = 'pin'
+
+    renderer = Neos.Fusion:Case {
+        calendar {
+            condition = ${props.name == 'calendar'}
+            renderer = afx`<svg class="team-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7.5 2v6m9-6v6M3 10.5h18"/></svg>`
+        }
+        default {
+            condition = true
+            renderer = afx`<svg class="team-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>`
+        }
+    }
+}
+
+# Porträt im Quadrat; ohne Bild erscheinen die Initialen der Person
+prototype(Thorwarth.BaseSite:Component.Team.Portrait) < prototype(Neos.Fusion:Component) {
+    member = null
+    # true: Bild ohne Alternativtext (Name steht direkt daneben)
+    decorative = false
+    maximumWidth = 820
+    class = ''
+
+    image = ${q(this.member).property('image')}
+    name = ${q(this.member).property('title')}
+    alt = ${q(this.member).property('imageAlt') || ('Porträt von ' + this.name)}
+    nameParts = ${String.split(String.trim(this.name || ''), ' ')}
+    initials = ${String.toUpperCase(String.substr(Array.first(this.nameParts), 0, 1) + (Array.length(this.nameParts) > 1 ? String.substr(Array.last(this.nameParts), 0, 1) : ''))}
+
+    renderer = afx`
+        <div class={['team-picture', props.image ? '' : 'team-picture--initials', props.class]}>
+            <Neos.Neos:ImageTag
+                @if={props.image}
+                asset={props.image}
+                maximumWidth={props.maximumWidth}
+                attributes.alt={props.decorative ? '' : props.alt}
+                attributes.loading="lazy"
+                attributes.decoding="async"
+            />
+            <span @if={!props.image} aria-hidden="true">{props.initials}</span>
+        </div>
+    `
+}
+
+# Zeitzeilen als Definitionsliste ohne Bearbeitungsfunktion (Arbeitszeiten auf Karten, Standorte auf Profilseiten)
+prototype(Thorwarth.BaseSite:Component.Team.HoursList) < prototype(Neos.Fusion:Component) {
+    rows = ${[]}
+    class = ''
+    showLocation = true
+
+    renderer = afx`
+        <dl @if={props.rows} class={['team-hours', props.class]}>
+            <Neos.Fusion:Loop items={props.rows} itemName="row">
+                <Thorwarth.BaseSite:Component.Team.HoursRow row={row} showLocation={props.showLocation} />
+            </Neos.Fusion:Loop>
+        </dl>
+    `
+}
+
+# Eine Zeitzeile; persönliche Behandlungszeiten tragen ihren Standort (Name und data-Attribut für den Filter)
+prototype(Thorwarth.BaseSite:Component.Team.HoursRow) < prototype(Neos.Fusion:Component) {
+    row = null
+    showLocation = true
+
+    location = ${q(this.row).referenceNodes('location').get(0)}
+    note = ${q(this.row).property('note')}
+
+    renderer = afx`
+        <div data-team-hours-location={props.location ? props.location.aggregateId.value : null}>
+            <dt>
+                <span @if={props.showLocation && props.location} class="team-hours-place">{q(props.location).property('name')}</span>
+                {q(props.row).property('days')}<small @if={props.note}>{props.note}</small>
+            </dt>
+            <dd>{q(props.row).property('time')}</dd>
+        </div>
+    `
+}
+
+# Standort-Spalte unter "Öffnungszeiten & Anfahrt"; name, address und hours sind fertiges Markup
+prototype(Thorwarth.BaseSite:Component.Team.Location) < prototype(Neos.Fusion:Component) {
+    locationId = ''
+    locationName = ''
+    name = ''
+    address = ''
+    directions = ''
+    hours = ''
+    mapUrl = ''
+
+    renderer = afx`
+        <div class="team-practice" data-team-location={props.locationId}>
+            <h3><Thorwarth.BaseSite:Component.Team.Icon name="pin" /><span>{props.name}</span></h3>
+            <p @if={props.address} class="team-address">{props.address}</p>
+            <div @if={props.directions} class="team-directions">{props.directions}</div>
+            {props.hours}
+            <a
+                @if={props.mapUrl}
+                class="team-textlink"
+                href={props.mapUrl}
+                target="_blank"
+                rel="noopener"
+                aria-label={'Anfahrt nach ' + String.stripTags(props.locationName || '') + ' mit Google Maps'}
+            >Anfahrt mit Google Maps</a>
+        </div>
+    `
+}
+
+# Standort-Spalte aus einem Standort-Node einer Teamseite (Profilseite: nicht bearbeitbar)
+prototype(Thorwarth.BaseSite:Component.Team.LocationFromNode) < prototype(Neos.Fusion:Component) {
+    location = null
+
+    renderer = Thorwarth.BaseSite:Component.Team.Location {
+        locationId = ${props.location.aggregateId.value}
+        locationName = ${q(props.location).property('name')}
+        name = ${q(props.location).property('name')}
+        address = ${q(props.location).property('address')}
+        directions = ${q(props.location).property('directions')}
+        mapUrl = ${q(props.location).property('mapUrl')}
+        hours = Thorwarth.BaseSite:Component.Team.HoursList {
+            rows = ${q(Neos.Node.nearestContentCollection(props.location, 'hours')).children('[instanceof Thorwarth.BaseSite:Content.TeamTimeRow]').get()}
+        }
+    }
+}
+
+# Karte in der Teamübersicht
+prototype(Thorwarth.BaseSite:Component.Team.Card) < prototype(Neos.Fusion:Component) {
+    member = null
+
+    name = ${q(this.member).property('title')}
+    role = ${q(this.member).property('role')}
+    locations = ${q(this.member).referenceNodes('locations').get()}
+    locationIds = ${Array.join(Array.map(this.locations, location => location.aggregateId.value), ' ')}
+    locationNames = ${Array.join(Array.map(this.locations, location => String.stripTags(q(location).property('name') || '')), ' · ')}
+    workingHours = ${q(Neos.Node.nearestContentCollection(this.member, 'workingHours')).children('[instanceof Thorwarth.BaseSite:Content.TeamTimeRow]').get()}
+    # In einem verschachtelten Objekt zeigt "this" auf das Objekt selbst, daher über @private und props
+    @private.uri = Neos.Neos:NodeUri {
+        node = ${props.member}
+    }
+
+    renderer = afx`
+        <article class="team-card" data-team-member data-team-locations={props.locationIds}>
+            <Thorwarth.BaseSite:Component.Team.Portrait member={props.member} maximumWidth={760} />
+            <h2>{props.name}</h2>
+            <p @if={props.role} class="team-role">{props.role}</p>
+            <p @if={props.locationNames} class="team-location">
+                <Thorwarth.BaseSite:Component.Team.Icon name="pin" />{props.locationNames}
+            </p>
+            <Thorwarth.BaseSite:Component.Team.HoursList rows={props.workingHours} class="team-hours--compact" />
+            <a class="team-more" href={private.uri} aria-label={'Zum Profil von ' + props.name}>Zum Profil</a>
+        </article>
+    `
+}
+
+# Terminbuchung auf der Profilseite: eigener Link der Person, sonst die Links der zugeordneten
+# Standorte (ein Standort: direkter Link, mehrere: Auswahldialog), sonst der Buchungslink der Website
+prototype(Thorwarth.BaseSite:Component.Team.Booking) < prototype(Neos.Fusion:Component) {
+    member = null
+    locations = ${[]}
+
+    ownUrl = ${q(this.member).property('bookingUrl')}
+    bookable = ${Array.filter(this.locations, location => q(location).property('bookingUrl') ? true : false)}
+    siteUrl = ${q(site).property('bookingUrl')}
+    dialogId = ${'team-booking-' + this.member.aggregateId.value}
+
+    renderer = Neos.Fusion:Case {
+        own {
+            condition = ${props.ownUrl ? true : false}
+            renderer = afx`
+                <a class="team-action" href={props.ownUrl} target="_blank" rel="noopener">
+                    <Thorwarth.BaseSite:Component.Team.Icon name="calendar" />Termin buchen
+                </a>
+            `
+        }
+        single {
+            condition = ${Array.length(props.bookable) == 1}
+            @context.location = ${Array.first(props.bookable)}
+            renderer = afx`
+                <a class="team-action" href={q(location).property('bookingUrl')} target="_blank" rel="noopener">
+                    <Thorwarth.BaseSite:Component.Team.Icon name="calendar" />{'Termine in ' + String.stripTags(q(location).property('name') || '')}
+                </a>
+            `
+        }
+        choice {
+            condition = ${Array.length(props.bookable) > 1}
+            renderer = afx`
+                <button type="button" class="team-action" data-team-dialog-open={props.dialogId} aria-haspopup="dialog">
+                    <Thorwarth.BaseSite:Component.Team.Icon name="calendar" />Termin buchen
+                </button>
+                <dialog id={props.dialogId} class="team-dialog" aria-labelledby={props.dialogId + '-title'}>
+                    <div class="team-dialog__inner">
+                        <form method="dialog"><button class="team-dialog__close" aria-label="Schließen"></button></form>
+                        <h2 id={props.dialogId + '-title'}>Termin buchen</h2>
+                        <p>Bitte wählen Sie den Standort für Ihren Termin.</p>
+                        <div class="team-choices">
+                            <Neos.Fusion:Loop items={props.bookable} itemName="location">
+                                <a href={q(location).property('bookingUrl')} target="_blank" rel="noopener">
+                                    <Thorwarth.BaseSite:Component.Team.Icon name="pin" />
+                                    <span><b>{q(location).property('name')}</b>{q(location).property('address')}</span>
+                                </a>
+                            </Neos.Fusion:Loop>
+                        </div>
+                    </div>
+                </dialog>
+            `
+        }
+        site {
+            condition = ${props.siteUrl ? true : false}
+            renderer = afx`
+                <a class="team-action" href={props.siteUrl} target="_blank" rel="noopener">
+                    <Thorwarth.BaseSite:Component.Team.Icon name="calendar" />Termin buchen
+                </a>
+            `
+        }
+    }
+}
+
+# Dekorative Wellenlinien hinter der Überschrift der Teamübersicht
+prototype(Thorwarth.BaseSite:Component.Team.Waves) < prototype(Neos.Fusion:Component) {
+    renderer = afx`
+        <span class="team-waves" aria-hidden="true">
+            <svg class="team-waves__left" viewBox="0 0 520 200" focusable="false">
+                <path d="M-10 128C70 92 150 158 236 126C282 109 318 78 314 56C310 34 280 38 282 64C285 96 336 128 400 120C446 114 482 98 512 102" />
+            </svg>
+            <svg class="team-waves__right" viewBox="0 0 520 200" focusable="false">
+                <path d="M530 104C452 92 384 146 300 150C274 151 252 152 232 150C262 124 284 90 258 74C244 66 234 78 232 92C230 78 220 66 206 74C180 90 202 124 232 150C202 168 150 150 92 142C52 137 22 136 8 138" />
+            </svg>
+        </span>
+    `
+}

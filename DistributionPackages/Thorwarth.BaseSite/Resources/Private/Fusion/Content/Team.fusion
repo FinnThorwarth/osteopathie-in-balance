@@ -1,0 +1,68 @@
+##
+# Inhaltselemente der Teamseiten (alle inline bearbeitbar)
+##
+
+# Standort auf der Teamseite (Collection "locations"): Name, Adresse, Öffnungszeiten, Anfahrt
+prototype(Thorwarth.BaseSite:Content.TeamLocation) < prototype(Neos.Neos:ContentComponent) {
+    renderer = Thorwarth.BaseSite:Component.Team.Location {
+        locationId = ${node.aggregateId.value}
+        locationName = ${q(node).property('name')}
+        name = Neos.Neos:Editable {
+            property = 'name'
+            block = false
+        }
+        address = Neos.Neos:Editable {
+            property = 'address'
+            block = false
+        }
+        directions = Neos.Neos:Editable {
+            property = 'directions'
+            @if.filled = ${q(node).property('directions') || renderingMode.isEdit}
+        }
+        hours = Neos.Neos:ContentCollection {
+            nodePath = 'hours'
+            tagName = 'dl'
+            attributes.class = 'team-hours'
+        }
+        mapUrl = ${q(node).property('mapUrl')}
+    }
+}
+
+# Zeitzeile (Öffnungszeiten eines Standorts oder Arbeitszeiten einer Person) innerhalb einer <dl>
+prototype(Thorwarth.BaseSite:Content.TeamTimeRow) < prototype(Neos.Neos:ContentComponent) {
+    note = ${q(node).property('note')}
+    isEdit = ${renderingMode.isEdit}
+    location = null
+
+    renderer = afx`
+        <div data-team-hours-location={props.location ? props.location.aggregateId.value : null}>
+            <dt>
+                <span @if={props.location} class="team-hours-place">{q(props.location).property('name')}</span>
+                <Neos.Neos:Editable property="days" block={false} />
+                <small @if={props.note || props.isEdit}><Neos.Neos:Editable property="note" block={false} /></small>
+            </dt>
+            <dd><Neos.Neos:Editable property="time" block={false} /></dd>
+        </div>
+    `
+}
+
+# Persönliche Behandlungszeit (Collection "workingHours" der Profilseite): Zeitzeile mit optionalem Standort
+prototype(Thorwarth.BaseSite:Content.TeamWorkingTime) < prototype(Thorwarth.BaseSite:Content.TeamTimeRow) {
+    location = ${q(node).referenceNodes('location').get(0)}
+}
+
+# Lebenslauf-Eintrag im Zeitstrahl (<ol class="team-timeline">)
+prototype(Thorwarth.BaseSite:Content.TeamCvEntry) < prototype(Neos.Neos:ContentComponent) {
+    text = ${q(node).property('text')}
+    isEdit = ${renderingMode.isEdit}
+
+    renderer = afx`
+        <li>
+            <span class="team-date"><Neos.Neos:Editable property="date" block={false} /></span>
+            <div>
+                <h3><Neos.Neos:Editable property="title" block={false} /></h3>
+                <p @if={props.text || props.isEdit}><Neos.Neos:Editable property="text" block={false} /></p>
+            </div>
+        </li>
+    `
+}
