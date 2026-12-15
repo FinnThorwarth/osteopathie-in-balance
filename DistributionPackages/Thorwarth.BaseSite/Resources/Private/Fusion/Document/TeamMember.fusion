@@ -1,6 +1,8 @@
 ##
 # Profilseite eines Teammitglieds: Kurzprofil mit Terminbuchung, Schwerpunkte, Lebenslauf,
 # Qualifikationen, persönliche Behandlungszeiten, Standorte und die Kolleginnen und Kollegen.
+# Alle Texte sind direkt auf der Seite bearbeitbar; die Standorte sind die Standort-Elemente der
+# Teamseite (Änderungen gelten für alle Profile und die Teamseite).
 ##
 prototype(Thorwarth.BaseSite:Document.TeamMember) < prototype(Thorwarth.BaseSite:Document.AbstractPage) {
     head.teamMemberStructuredData = Thorwarth.BaseSite:Component.Team.PersonStructuredData
@@ -61,25 +63,25 @@ prototype(Thorwarth.BaseSite:Component.Team.Profile) < prototype(Neos.Fusion:Com
             </section>
 
             <section @if={props.focus || props.isEdit} class="team-info" id="schwerpunkte">
-                <h2>Schwerpunkte</h2>
+                <h2><Thorwarth.BaseSite:Component.Team.EditableHeadline property="focusHeadline" fallback="Schwerpunkte" /></h2>
                 <div class="team-text"><Neos.Neos:Editable property="focus" /></div>
             </section>
 
             <section @if={props.cvEntries || props.isEdit} class="team-info" id="lebenslauf">
-                <h2>Lebenslauf</h2>
+                <h2><Thorwarth.BaseSite:Component.Team.EditableHeadline property="cvHeadline" fallback="Lebenslauf" /></h2>
                 <Neos.Neos:ContentCollection nodePath="cv" tagName="ol" attributes.class="team-timeline" />
             </section>
 
             <section @if={props.qualifications || props.isEdit} class="team-info" id="qualifikationen">
-                <h2><Neos.Neos:Editable property="qualificationsHeadline" block={false} /></h2>
+                <h2><Thorwarth.BaseSite:Component.Team.EditableHeadline property="qualificationsHeadline" fallback="Qualifikationen und Fortbildungen" /></h2>
                 <div class="team-text"><Neos.Neos:Editable property="qualifications" /></div>
             </section>
 
             <section @if={props.locations} class="team-practices" id="standorte" aria-labelledby="team-hours-title">
-                <h2 id="team-hours-title">{q(props.teamPage).property('locationsHeadline') || 'Öffnungszeiten & Anfahrt'}</h2>
+                <h2 id="team-hours-title"><Thorwarth.BaseSite:Component.Team.EditableHeadline property="locationsHeadline" fallback={q(props.teamPage).property('locationsHeadline') || 'Öffnungszeiten & Anfahrt'} /></h2>
                 <div class="team-practice-list">
                     <Neos.Fusion:Loop items={props.locations} itemName="location">
-                        <Thorwarth.BaseSite:Component.Team.LocationFromNode location={location} />
+                        <Neos.Neos:ContentCase @context.node={location} />
                     </Neos.Fusion:Loop>
                 </div>
             </section>
@@ -99,6 +101,12 @@ prototype(Thorwarth.BaseSite:Component.Team.Profile) < prototype(Neos.Fusion:Com
             <Neos.Neos:ContentCollection nodePath="main" />
         </div>
     `
+
+    # Im Backend als bearbeitbares Element der Seite auszeichnen: Ohne diese Markierung startet der
+    # Inline-Editor für die Seiten-Properties (Name, Kurzprofil, Schwerpunkte, Qualifikationen …) nicht.
+    @process.contentElementWrapping = Neos.Neos:ContentElementWrapping {
+        node = ${documentNode}
+    }
 
     # Standorte und Kolleginnen/Kollegen liegen unter der Teamseite: bei Änderungen dort neu rendern
     @cache {

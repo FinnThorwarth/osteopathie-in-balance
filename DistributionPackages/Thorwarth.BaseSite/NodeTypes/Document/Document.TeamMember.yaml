@@ -51,9 +51,54 @@
           '*': false
           'Thorwarth.BaseSite:Content.TeamWorkingTime': true
 
+  # Alle Texte der Profilseite sind direkt auf der Seite bearbeitbar (die Seite ist dafür im Backend
+  # als bearbeitbares Element ausgezeichnet, siehe Component.Team.Profile)
   properties:
     hiddenInMenu:
       defaultValue: true
+
+    # Name direkt in der Überschrift bearbeiten; ohne Seiten-Neuladen bei jeder Eingabe
+    title:
+      ui:
+        reloadPageIfChanged: false
+        inline:
+          editorOptions:
+            placeholder: 'Name'
+            autoparagraph: false
+            formatting: []
+
+    focusHeadline:
+      type: string
+      defaultValue: 'Schwerpunkte'
+      ui:
+        inlineEditable: true
+        inline:
+          editorOptions:
+            placeholder: 'Überschrift, z. B. Schwerpunkte'
+            autoparagraph: false
+            formatting: []
+
+    cvHeadline:
+      type: string
+      defaultValue: 'Lebenslauf'
+      ui:
+        inlineEditable: true
+        inline:
+          editorOptions:
+            placeholder: 'Überschrift, z. B. Lebenslauf oder Ausbildung'
+            autoparagraph: false
+            formatting: []
+
+    locationsHeadline:
+      type: string
+      defaultValue: 'Öffnungszeiten & Anfahrt'
+      ui:
+        inlineEditable: true
+        inline:
+          editorOptions:
+            placeholder: 'Überschrift über den Standorten'
+            autoparagraph: false
+            formatting: []
 
     role:
       type: string

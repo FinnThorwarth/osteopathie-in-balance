@@ -110,23 +110,6 @@ prototype(Thorwarth.BaseSite:Component.Team.Location) < prototype(Neos.Fusion:Co
     `
 }
 
-# Standort-Spalte aus einem Standort-Node einer Teamseite (Profilseite: nicht bearbeitbar)
-prototype(Thorwarth.BaseSite:Component.Team.LocationFromNode) < prototype(Neos.Fusion:Component) {
-    location = null
-
-    renderer = Thorwarth.BaseSite:Component.Team.Location {
-        locationId = ${props.location.aggregateId.value}
-        locationName = ${q(props.location).property('name')}
-        name = ${q(props.location).property('name')}
-        address = ${q(props.location).property('address')}
-        directions = ${q(props.location).property('directions')}
-        mapUrl = ${q(props.location).property('mapUrl')}
-        hours = Thorwarth.BaseSite:Component.Team.HoursList {
-            rows = ${q(Neos.Node.nearestContentCollection(props.location, 'hours')).children('[instanceof Thorwarth.BaseSite:Content.TeamTimeRow]').get()}
-        }
-    }
-}
-
 # Karte in der Teamübersicht
 prototype(Thorwarth.BaseSite:Component.Team.Card) < prototype(Neos.Fusion:Component) {
     member = null
@@ -231,4 +214,25 @@ prototype(Thorwarth.BaseSite:Component.Team.Waves) < prototype(Neos.Fusion:Compo
             </svg>
         </span>
     `
+}
+
+# Überschrift aus einer Property der aktuellen Seite: im Backend inline bearbeitbar, auf der Website
+# mit Ersatztext, solange die Property (z. B. bei älteren Profilen) noch leer ist
+prototype(Thorwarth.BaseSite:Component.Team.EditableHeadline) < prototype(Neos.Fusion:Component) {
+    property = ''
+    fallback = ''
+
+    renderer = Neos.Fusion:Case {
+        edit {
+            condition = ${renderingMode.isEdit}
+            renderer = Neos.Neos:Editable {
+                property = ${props.property}
+                block = false
+            }
+        }
+        default {
+            condition = true
+            renderer = ${q(node).property(props.property) || props.fallback}
+        }
+    }
 }

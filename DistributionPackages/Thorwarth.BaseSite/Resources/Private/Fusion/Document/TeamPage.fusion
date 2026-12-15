@@ -20,7 +20,7 @@ prototype(Thorwarth.BaseSite:Component.Team.Overview) < prototype(Neos.Fusion:Co
         <div class="team team-overview" data-team-overview>
             <div class="team-opening">
                 <Thorwarth.BaseSite:Component.Team.Waves />
-                <h1>{props.title}</h1>
+                <h1><Neos.Neos:Editable property="title" block={false} /></h1>
                 <div @if={props.intro || props.isEdit} class="team-intro">
                     <Neos.Neos:Editable property="intro" />
                 </div>
@@ -57,6 +57,12 @@ prototype(Thorwarth.BaseSite:Component.Team.Overview) < prototype(Neos.Fusion:Co
             <Neos.Neos:ContentCollection nodePath="main" />
         </div>
     `
+
+    # Im Backend als bearbeitbares Element der Seite auszeichnen, damit Überschrift, Einleitung und
+    # Standort-Überschrift inline bearbeitet werden können
+    @process.contentElementWrapping = Neos.Neos:ContentElementWrapping {
+        node = ${documentNode}
+    }
 
     # Karten (Unterseiten) und Standorte liegen unterhalb der Teamseite: bei jeder Änderung neu rendern
     @cache {

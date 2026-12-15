@@ -61,15 +61,15 @@ prototype(Thorwarth.BaseSite:Document.TeamMember.Markdown) < prototype(Thorwarth
                 'Standorte': Markdown.escape(Array.join(Array.map(props.locations, location => String.stripTags(q(location).property('name') || '')), ', '))
             }),
             props.teaser,
-            props.focus ? Markdown.join([Markdown.heading(2, 'Schwerpunkte'), props.focus]) : '',
-            props.cv ? Markdown.join([Markdown.heading(2, 'Lebenslauf'), Markdown.list(Array.map(props.cv, entry => '**' + Markdown.inline(q(entry).property('date')) + '** ' + Markdown.inline(q(entry).property('title')) + (q(entry).property('text') ? ' – ' + Markdown.inline(q(entry).property('text')) : '')))]) : '',
+            props.focus ? Markdown.join([Markdown.heading(2, Markdown.inline(q(documentNode).property('focusHeadline') || 'Schwerpunkte')), props.focus]) : '',
+            props.cv ? Markdown.join([Markdown.heading(2, Markdown.inline(q(documentNode).property('cvHeadline') || 'Lebenslauf')), Markdown.list(Array.map(props.cv, entry => '**' + Markdown.inline(q(entry).property('date')) + '** ' + Markdown.inline(q(entry).property('title')) + (q(entry).property('text') ? ' – ' + Markdown.inline(q(entry).property('text')) : '')))]) : '',
             props.qualifications ? Markdown.join([Markdown.heading(2, Markdown.inline(q(documentNode).property('qualificationsHeadline') || 'Qualifikationen und Fortbildungen')), props.qualifications]) : '',
             props.workingHours ? Markdown.join([Markdown.heading(2, 'Behandlungszeiten'), Markdown.list(Array.map(props.workingHours, row => (q(row).referenceNodes('location').count() > 0 ? Markdown.inline(q(row).referenceNodes('location').property('name')) + ', ' : '') + Markdown.inline(q(row).property('days')) + ': ' + Markdown.inline(q(row).property('time')) + (q(row).property('note') ? ' (' + Markdown.inline(q(row).property('note')) + ')' : '')))]) : ''
         ])}
     }
 
     after = Thorwarth.BaseSite:Markdown.TeamLocations {
-        headline = ${q(documentNode).parent().property('locationsHeadline')}
+        headline = ${q(documentNode).property('locationsHeadline') || q(documentNode).parent().property('locationsHeadline')}
         locations = ${q(documentNode).referenceNodes('locations').get()}
     }
 }

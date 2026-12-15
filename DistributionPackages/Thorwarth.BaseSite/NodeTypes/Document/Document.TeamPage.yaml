@@ -32,7 +32,17 @@
       '*': false
       'Thorwarth.BaseSite:Document.TeamMember': true
 
+  # Texte der Teamseite sind direkt auf der Seite bearbeitbar (siehe Component.Team.Overview)
   properties:
+    title:
+      ui:
+        reloadPageIfChanged: false
+        inline:
+          editorOptions:
+            placeholder: 'Überschrift der Teamseite'
+            autoparagraph: false
+            formatting: []
+
     intro:
       type: string
       ui:
