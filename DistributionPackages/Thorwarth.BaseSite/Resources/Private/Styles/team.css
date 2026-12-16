@@ -294,6 +294,11 @@
   inset: 0;
 }
 
+/* Im Backend nur der Link selbst, damit Name, Position und Zeiten auf der Karte bearbeitbar bleiben */
+.team-card--edit .team-more::after {
+  content: none;
+}
+
 @media (hover: hover) {
   .team-card:has(.team-more:hover) .team-picture img {
     scale: 1.035;

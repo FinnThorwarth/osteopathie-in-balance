@@ -14,6 +14,12 @@ prototype(Thorwarth.BaseSite:Component.Team.Overview) < prototype(Neos.Fusion:Co
     members = ${q(documentNode).children('[instanceof Thorwarth.BaseSite:Document.TeamMember]').get()}
     locations = ${q(Neos.Node.nearestContentCollection(documentNode, 'locations')).children('[instanceof Thorwarth.BaseSite:Content.TeamLocation]').get()}
     showFilter = ${q(documentNode).property('showLocationFilter') && Array.length(this.locations) > 1}
+    profileLinkLabel = ${q(documentNode).property('profileLinkLabel') || 'Zum Profil'}
+    # Beschriftung des Filters „Alle“: auf Smartphones bleibt nur das erste Wort sichtbar
+    filterAllLabel = ${String.trim(q(documentNode).property('filterAllLabel') || 'Alle Standorte')}
+    filterAllSplit = ${String.indexOf(this.filterAllLabel, ' ')}
+    filterAllFirst = ${this.filterAllSplit > 0 ? String.substr(this.filterAllLabel, 0, this.filterAllSplit) : this.filterAllLabel}
+    filterAllRest = ${this.filterAllSplit > 0 ? String.substr(this.filterAllLabel, this.filterAllSplit) : ''}
     isEdit = ${renderingMode.isEdit}
 
     renderer = afx`
@@ -25,7 +31,7 @@ prototype(Thorwarth.BaseSite:Component.Team.Overview) < prototype(Neos.Fusion:Co
                     <Neos.Neos:Editable property="intro" />
                 </div>
                 <div @if={props.showFilter} class="team-filters" role="group" aria-label="Nach Standort filtern">
-                    <button type="button" data-team-filter="all" aria-pressed="true">Alle<span> Standorte</span></button>
+                    <button type="button" data-team-filter="all" aria-pressed="true">{props.filterAllFirst}<span @if={props.filterAllRest}>{props.filterAllRest}</span></button>
                     <Neos.Fusion:Loop items={props.locations} itemName="location">
                         <button type="button" data-team-filter={location.aggregateId.value} aria-pressed="false">{q(location).property('name')}</button>
                     </Neos.Fusion:Loop>
@@ -39,7 +45,7 @@ prototype(Thorwarth.BaseSite:Component.Team.Overview) < prototype(Neos.Fusion:Co
 
             <section class="team-people" aria-label="Praxisteam">
                 <Neos.Fusion:Loop items={props.members} itemName="member">
-                    <Thorwarth.BaseSite:Component.Team.Card member={member} />
+                    <Thorwarth.BaseSite:Component.Team.Card member={member} linkLabel={props.profileLinkLabel} />
                 </Neos.Fusion:Loop>
             </section>
             <p @if={!props.members && props.isEdit} class="team-edit-hint">

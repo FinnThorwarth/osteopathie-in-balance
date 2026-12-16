@@ -48,40 +48,6 @@ prototype(Thorwarth.BaseSite:Component.Team.Portrait) < prototype(Neos.Fusion:Co
     `
 }
 
-# Zeitzeilen als Definitionsliste ohne Bearbeitungsfunktion (Arbeitszeiten auf Karten, Standorte auf Profilseiten)
-prototype(Thorwarth.BaseSite:Component.Team.HoursList) < prototype(Neos.Fusion:Component) {
-    rows = ${[]}
-    class = ''
-    showLocation = true
-
-    renderer = afx`
-        <dl @if={props.rows} class={['team-hours', props.class]}>
-            <Neos.Fusion:Loop items={props.rows} itemName="row">
-                <Thorwarth.BaseSite:Component.Team.HoursRow row={row} showLocation={props.showLocation} />
-            </Neos.Fusion:Loop>
-        </dl>
-    `
-}
-
-# Eine Zeitzeile; persönliche Behandlungszeiten tragen ihren Standort (Name und data-Attribut für den Filter)
-prototype(Thorwarth.BaseSite:Component.Team.HoursRow) < prototype(Neos.Fusion:Component) {
-    row = null
-    showLocation = true
-
-    location = ${q(this.row).referenceNodes('location').get(0)}
-    note = ${q(this.row).property('note')}
-
-    renderer = afx`
-        <div data-team-hours-location={props.location ? props.location.aggregateId.value : null}>
-            <dt>
-                <span @if={props.showLocation && props.location} class="team-hours-place">{q(props.location).property('name')}</span>
-                {q(props.row).property('days')}<small @if={props.note}>{props.note}</small>
-            </dt>
-            <dd>{q(props.row).property('time')}</dd>
-        </div>
-    `
-}
-
 # Standort-Spalte unter "Öffnungszeiten & Anfahrt"; name, address und hours sind fertiges Markup
 prototype(Thorwarth.BaseSite:Component.Team.Location) < prototype(Neos.Fusion:Component) {
     locationId = ''
@@ -110,9 +76,12 @@ prototype(Thorwarth.BaseSite:Component.Team.Location) < prototype(Neos.Fusion:Co
     `
 }
 
-# Karte in der Teamübersicht
+# Karte in der Teamübersicht. Im Backend ist die Karte ein bearbeitbares Element der Person:
+# Name, Position und Behandlungszeiten direkt auf der Karte, Porträt und Standorte nach Klick
+# auf die Karte im Inspector.
 prototype(Thorwarth.BaseSite:Component.Team.Card) < prototype(Neos.Fusion:Component) {
     member = null
+    linkLabel = 'Zum Profil'
 
     name = ${q(this.member).property('title')}
     role = ${q(this.member).property('role')}
@@ -120,23 +89,31 @@ prototype(Thorwarth.BaseSite:Component.Team.Card) < prototype(Neos.Fusion:Compon
     locationIds = ${Array.join(Array.map(this.locations, location => location.aggregateId.value), ' ')}
     locationNames = ${Array.join(Array.map(this.locations, location => String.stripTags(q(location).property('name') || '')), ' · ')}
     workingHours = ${q(Neos.Node.nearestContentCollection(this.member, 'workingHours')).children('[instanceof Thorwarth.BaseSite:Content.TeamTimeRow]').get()}
+    isEdit = ${renderingMode.isEdit}
     # In einem verschachtelten Objekt zeigt "this" auf das Objekt selbst, daher über @private und props
     @private.uri = Neos.Neos:NodeUri {
         node = ${props.member}
     }
 
     renderer = afx`
-        <article class="team-card" data-team-member data-team-locations={props.locationIds}>
+        <article class={['team-card', props.isEdit ? 'team-card--edit' : '']} data-team-member data-team-locations={props.locationIds}>
             <Thorwarth.BaseSite:Component.Team.Portrait member={props.member} maximumWidth={760} />
-            <h2>{props.name}</h2>
-            <p @if={props.role} class="team-role">{props.role}</p>
+            <h2><Neos.Neos:Editable node={props.member} property="title" block={false} /></h2>
+            <p @if={props.role || props.isEdit} class="team-role">
+                <Neos.Neos:Editable node={props.member} property="role" block={false} />
+            </p>
             <p @if={props.locationNames} class="team-location">
                 <Thorwarth.BaseSite:Component.Team.Icon name="pin" />{props.locationNames}
             </p>
-            <Thorwarth.BaseSite:Component.Team.HoursList rows={props.workingHours} class="team-hours--compact" />
-            <a class="team-more" href={private.uri} aria-label={'Zum Profil von ' + props.name}>Zum Profil</a>
+            <Neos.Fusion:Fragment @if={props.workingHours} @context.node={props.member}>
+                <Neos.Neos:ContentCollection nodePath="workingHours" tagName="dl" attributes.class="team-hours team-hours--compact" />
+            </Neos.Fusion:Fragment>
+            <a class="team-more" href={private.uri} aria-label={String.stripTags(props.linkLabel) + ': ' + props.name}>{props.linkLabel}</a>
         </article>
     `
+    renderer.@process.contentElementWrapping = Neos.Neos:ContentElementWrapping {
+        node = ${props.member}
+    }
 }
 
 # Terminbuchung auf der Profilseite: eigener Link der Person, sonst die Links der zugeordneten
@@ -210,7 +187,7 @@ prototype(Thorwarth.BaseSite:Component.Team.Waves) < prototype(Neos.Fusion:Compo
                 <path d="M-10 128C70 92 150 158 236 126C282 109 318 78 314 56C310 34 280 38 282 64C285 96 336 128 400 120C446 114 482 98 512 102" />
             </svg>
             <svg class="team-waves__right" viewBox="0 0 520 200" focusable="false">
-                <path d="M530 104C452 92 384 146 300 150C274 151 252 152 232 150C262 124 284 90 258 74C244 66 234 78 232 92C230 78 220 66 206 74C180 90 202 124 232 150C202 168 150 150 92 142C52 137 22 136 8 138" />
+                <path d="M530 104C452 92 384 146 300 146C262 146 226 112 226 84C226 60 254 54 258 76C262 100 232 136 180 144C130 151 52 137 8 138" />
             </svg>
         </span>
     `

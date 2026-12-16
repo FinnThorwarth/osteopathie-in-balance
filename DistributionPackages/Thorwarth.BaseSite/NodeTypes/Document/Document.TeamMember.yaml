@@ -100,18 +100,17 @@
             autoparagraph: false
             formatting: []
 
+    # Kurze Angabe unter dem Namen; wird direkt auf der Karte in der Teamübersicht bearbeitet
     role:
       type: string
       ui:
         label: 'Position (Teamübersicht)'
-        reloadIfChanged: true
-        inspector:
-          group: 'person'
-          position: 10
+        inlineEditable: true
+        inline:
           editorOptions:
-            placeholder: 'z. B. Osteopathin & Heilpraktikerin'
-        help:
-          message: 'Kurze Angabe unter dem Namen in der Teamübersicht.'
+            placeholder: 'Position, z. B. Osteopathin & Heilpraktikerin'
+            autoparagraph: false
+            formatting: []
 
     jobTitle:
       type: string

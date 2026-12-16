@@ -72,6 +72,34 @@
         help:
           message: 'Der Filter erscheint nur, wenn mindestens zwei Standorte gepflegt sind.'
 
+    filterAllLabel:
+      type: string
+      defaultValue: 'Alle Standorte'
+      ui:
+        label: 'Filter: Beschriftung „Alle“'
+        reloadIfChanged: true
+        inspector:
+          group: 'team'
+          position: 20
+          editorOptions:
+            placeholder: 'Alle Standorte'
+        help:
+          message: 'Auf Smartphones erscheint nur das erste Wort.'
+
+    profileLinkLabel:
+      type: string
+      defaultValue: 'Zum Profil'
+      ui:
+        label: 'Linktext auf den Karten'
+        reloadIfChanged: true
+        inspector:
+          group: 'team'
+          position: 30
+          editorOptions:
+            placeholder: 'Zum Profil'
+        help:
+          message: 'Link von jeder Karte zur Profilseite der Person.'
+
     locationsHeadline:
       type: string
       defaultValue: 'Öffnungszeiten & Anfahrt'
