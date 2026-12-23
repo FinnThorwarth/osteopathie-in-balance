@@ -67,6 +67,15 @@ class NewsletterDispatch
     protected $plaintext;
 
     /**
+     * Persistent resources copied for this send-out, so every batch attaches
+     * the same files even if the originals are replaced in the media library.
+     *
+     * @var array<string>
+     * @ORM\Column(type="simple_array", nullable=true)
+     */
+    protected $attachmentIds = [];
+
+    /**
      * @var string
      * @ORM\Column(length=20)
      */
@@ -91,7 +100,10 @@ class NewsletterDispatch
      */
     protected $items;
 
-    public function __construct(string $nodeAggregateId, NewsletterList $newsletterList, string $subject, string $html, string $plaintext)
+    /**
+     * @param array<string> $attachmentIds
+     */
+    public function __construct(string $nodeAggregateId, NewsletterList $newsletterList, string $subject, string $html, string $plaintext, array $attachmentIds = [])
     {
         $this->nodeAggregateId = $nodeAggregateId;
         $this->newsletterList = $newsletterList;
@@ -99,6 +111,7 @@ class NewsletterDispatch
         $this->subject = $subject;
         $this->html = $html;
         $this->plaintext = $plaintext;
+        $this->attachmentIds = $attachmentIds;
         $this->createdAt = new \DateTimeImmutable();
         $this->items = new ArrayCollection();
     }
@@ -140,6 +153,14 @@ class NewsletterDispatch
     public function getPlaintext(): string
     {
         return $this->plaintext;
+    }
+
+    /**
+     * @return array<string>
+     */
+    public function getAttachmentIds(): array
+    {
+        return $this->attachmentIds ?? [];
     }
 
     public function getStatus(): string

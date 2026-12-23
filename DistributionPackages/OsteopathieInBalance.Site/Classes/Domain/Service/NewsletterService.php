@@ -14,6 +14,8 @@ use Neos\ContentRepository\Core\Projection\ContentGraph\Node;
 use Neos\ContentRepository\Core\SharedModel\Workspace\WorkspaceName;
 use Neos\Flow\Annotations as Flow;
 use Neos\Flow\Persistence\PersistenceManagerInterface;
+use Neos\Flow\ResourceManagement\PersistentResource;
+use Neos\Media\Domain\Model\AssetInterface;
 use Neos\Neos\Domain\Repository\SiteRepository;
 use Neos\Neos\Domain\Service\NodeTypeNameFactory;
 use Neos\Neos\Domain\SubtreeTagging\NeosVisibilityConstraints;
@@ -27,6 +29,12 @@ use OsteopathieInBalance\Site\Domain\Repository\SubscriberRepository;
 #[Flow\Scope('singleton')]
 class NewsletterService
 {
+    /** Larger mails are rejected by many mailboxes. */
+    private const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
+
+    #[Flow\Inject]
+    protected NewsletterAttachmentService $attachmentService;
+
     #[Flow\Inject]
     protected ContentRepositoryRegistry $contentRepositoryRegistry;
 
@@ -109,6 +117,36 @@ class NewsletterService
         return $this->listService->resolve(is_string($identifier) ? $identifier : null);
     }
 
+    /**
+     * The files chosen in the inspector ("Anhänge").
+     *
+     * @return list<PersistentResource>
+     */
+    public function attachmentsOf(Node $newsletter): array
+    {
+        $assets = $newsletter->getProperty('attachments');
+
+        return array_values(array_map(
+            static fn (AssetInterface $asset): PersistentResource => $asset->getResource(),
+            is_array($assets) ? $assets : []
+        ));
+    }
+
+    /**
+     * @return list<PersistentResource>
+     * @throws \RuntimeException if the files are too large together
+     */
+    private function sendableAttachmentsOf(Node $newsletter): array
+    {
+        $resources = $this->attachmentsOf($newsletter);
+        $bytes = array_sum(array_map(static fn (PersistentResource $resource): int => (int)$resource->getFileSize(), $resources));
+        if ($bytes > self::MAX_ATTACHMENT_BYTES) {
+            throw new \RuntimeException(sprintf('Die Anhänge sind zusammen %s MB groß. Erlaubt sind höchstens 10 MB.', number_format($bytes / 1024 / 1024, 1, ',', '.')), 1766500001);
+        }
+
+        return $resources;
+    }
+
     public function unsubscribeUri(string $token): string
     {
         return $this->baseUri() . 'newsletter/abmelden/' . $token;
@@ -166,7 +204,10 @@ class NewsletterService
             null,
             '[Test] ' . $this->subjectOf($newsletter),
             $html,
-            $this->mailService->htmlToPlaintext($html)
+            $this->mailService->htmlToPlaintext($html),
+            [],
+            null,
+            $this->attachmentService->read($this->sendableAttachmentsOf($newsletter))
         );
     }
 
@@ -197,7 +238,12 @@ class NewsletterService
             throw new \RuntimeException(sprintf('Die Liste „%s“ hat keine bestätigten Empfänger.', $list->getName()), 1758300002);
         }
 
+        $attachments = $this->sendableAttachmentsOf($newsletter);
+        // Fails here rather than in the cron job if a file is missing on disk.
+        $this->attachmentService->read($attachments);
+
         if ($existing !== null) {
+            $this->attachmentService->deleteCopies($existing->getAttachmentIds());
             $this->dispatchRepository->remove($existing);
             $this->persistenceManager->persistAll();
         }
@@ -207,7 +253,8 @@ class NewsletterService
             $list,
             $this->subjectOf($newsletter),
             $html,
-            $this->mailService->htmlToPlaintext($html)
+            $this->mailService->htmlToPlaintext($html),
+            $this->attachmentService->copy($attachments)
         );
         $this->dispatchRepository->add($dispatch);
 

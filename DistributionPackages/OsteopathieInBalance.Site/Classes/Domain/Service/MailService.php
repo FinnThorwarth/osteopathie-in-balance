@@ -28,6 +28,7 @@ class MailService
 
     /**
      * @param array<string, string> $extraHeaders
+     * @param list<array{name: string, type: string, content: string}> $attachments
      */
     public function send(
         string $recipientAddress,
@@ -36,7 +37,8 @@ class MailService
         string $html,
         string $plaintext,
         array $extraHeaders = [],
-        ?string $replyTo = null
+        ?string $replyTo = null,
+        array $attachments = []
     ): void {
         $mail = (new Email())
             ->from(new Address(
@@ -54,6 +56,10 @@ class MailService
 
         foreach ($extraHeaders as $name => $value) {
             $mail->getHeaders()->addTextHeader($name, $value);
+        }
+
+        foreach ($attachments as $attachment) {
+            $mail->attach($attachment['content'], $attachment['name'], $attachment['type']);
         }
 
         $this->getMailer()->send($mail);

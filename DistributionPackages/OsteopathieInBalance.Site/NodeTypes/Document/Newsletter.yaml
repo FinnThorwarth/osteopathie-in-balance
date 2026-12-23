@@ -85,6 +85,16 @@
             dataSourceIdentifier: 'oib-newsletter-lists'
         help:
           message: 'An wen der Versand geht (Verwaltung › Newsletter). Leer = Standardliste. Weitere Listen legen Sie im Newsletter-Modul unter „Listen“ an.'
+    attachments:
+      type: 'array<Neos\Media\Domain\Model\Asset>'
+      ui:
+        label: 'Anhänge'
+        reloadIfChanged: false
+        inspector:
+          group: 'mail'
+          position: 40
+        help:
+          message: 'Diese Dateien hängen an der E-Mail, zusammen höchstens 10 MB. Auf der Archivseite erscheinen sie nicht.'
     publishedAt:
       type: DateTime
       ui:

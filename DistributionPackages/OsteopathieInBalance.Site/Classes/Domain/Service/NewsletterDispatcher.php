@@ -29,6 +29,9 @@ class NewsletterDispatcher
     protected DispatchItemRepository $dispatchItemRepository;
 
     #[Flow\Inject]
+    protected NewsletterAttachmentService $attachmentService;
+
+    #[Flow\Inject]
     protected MailService $mailService;
 
     #[Flow\Inject]
@@ -84,6 +87,14 @@ class NewsletterDispatcher
                 continue;
             }
 
+            try {
+                $attachments = $this->attachmentService->readCopies($dispatch->getAttachmentIds());
+            } catch (\RuntimeException $exception) {
+                // Stays queued: nobody should get the mail without its files.
+                $lines[] = sprintf('"%s" ausgesetzt: %s', $dispatch->getSubject(), $exception->getMessage());
+                continue;
+            }
+
             $dispatch->markSending();
             $this->dispatchRepository->update($dispatch);
 
@@ -117,7 +128,9 @@ class NewsletterDispatcher
                         [
                             'List-Unsubscribe' => '<' . $unsubscribeUri . '>',
                             'List-Unsubscribe-Post' => 'List-Unsubscribe=One-Click',
-                        ]
+                        ],
+                        null,
+                        $attachments
                     );
                     $item->markSent();
                     $sent++;

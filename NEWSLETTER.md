@@ -7,7 +7,7 @@ Unter **Inhaltsverwaltung › Newsletter** lassen sich Empfänger suchen, per CS
 Über dem Footer steht auf allen Seiten ein Button, der auf die Newsletter-Seite `/praxis/newsletter` verweist. Das Anmeldeformular selbst ist das Inhaltselement **Newsletter-Anmeldung**. Auf Seiten, die es in der Hauptspalte enthalten, entfällt der Button. Im Inspektor lassen sich Einleitung, Namensfeld und Empfängerliste einstellen. Ohne Listenauswahl gilt die jeweils aktuelle Standardliste.
 
 1. Unter der Seite **Newsletter** vom Typ **Newsletter-Archiv** eine Unterseite vom Typ **Newsletter** anlegen.
-2. Betreff, Vorschautext, Unterzeile und Empfängerliste im Inspektor festlegen. Text, Überschriften und Buttons bilden die Ausgabe. Ohne Betreff gilt der Seitentitel.
+2. Betreff, Vorschautext, Unterzeile und Empfängerliste im Inspektor festlegen. Text, Überschriften und Buttons bilden die Ausgabe. Ohne Betreff gilt der Seitentitel. Unter **Anhänge** lassen sich Dateien aus der Medienverwaltung wählen, zusammen höchstens 10 MB. Sie hängen an Testmail und Versand, erscheinen aber nicht auf der Archivseite. Mit dem Einreihen in die Warteschlange steht der Anhang fest.
 3. Veröffentlichen. Die Ausgabe ist als Webseite im öffentlichen Archiv lesbar. Die Empfängerliste bestimmt ausschließlich den E-Mail-Versand. Das Versanddatum dient der Anzeige.
 4. Im Reiter **Versand** eine Testmail an die eigene Adresse schicken. Links, Inhalt, Empfängerzahl und Liste prüfen. Der Abmeldelink in der Testmail enthält einen Testwert.
 5. Mit **Versenden** die Ausgabe in die Warteschlange stellen. Vor jeder Zustellung prüft der Versand erneut die aktive Mitgliedschaft.

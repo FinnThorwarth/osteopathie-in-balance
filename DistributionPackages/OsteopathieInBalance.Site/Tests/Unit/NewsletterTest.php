@@ -64,6 +64,30 @@ final class NewsletterTest extends TestCase
         self::assertSame("Praxis & Familie\nAbmelden <###UNSUBSCRIBE_URL###>", $text);
     }
 
+    public function testAttachmentsAreAddedToTheMail(): void
+    {
+        $sent = null;
+        $transport = $this->createMock(\Symfony\Component\Mailer\Transport\TransportInterface::class);
+        $transport->method('send')->willReturnCallback(static function ($mail) use (&$sent) {
+            $sent = $mail;
+            return null;
+        });
+        $mailer = new \Symfony\Component\Mailer\Mailer($transport);
+        $mailerService = $this->createMock(\Neos\SymfonyMailer\Service\MailerService::class);
+        $mailerService->method('getMailer')->willReturn($mailer);
+        $mail = new MailService();
+        (new \ReflectionProperty($mail, 'mailerService'))->setValue($mail, $mailerService);
+
+        $mail->send('a@example.org', null, 'Betreff', '<p>Hallo</p>', 'Hallo', [], null, [
+            ['name' => 'Übungen.pdf', 'type' => 'application/pdf', 'content' => '%PDF-Test'],
+        ]);
+
+        self::assertCount(1, $sent->getAttachments());
+        self::assertSame('Übungen.pdf', $sent->getAttachments()[0]->getFilename());
+        self::assertSame('%PDF-Test', $sent->getAttachments()[0]->getBody());
+        self::assertStringContainsString('multipart/mixed', $sent->toString());
+    }
+
     public function testSmtpLoginIsOnlyUsedWithPassword(): void
     {
         $mail = new MailService();

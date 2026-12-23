@@ -31,6 +31,7 @@
 								<td>
 									<a href="{row.uri}" target="_blank" title="Archivseite öffnen">{row.title}</a>
 									<f:if condition="{row.subject} != {row.title}"><br /><span class="oib-muted">Betreff: {row.subject}</span></f:if>
+									<f:if condition="{row.attachments}"><br /><span class="oib-muted"><i class="fas fa-paperclip"></i> {row.attachments}</span></f:if>
 									<f:if condition="{row.listError}">
 										<f:then><br /><span class="neos-label neos-label-important">{row.listError}</span></f:then>
 										<f:else><f:if condition="{severalLists}"><br /><span class="oib-muted">an: {row.list.name} ({row.recipients})</span></f:if></f:else>

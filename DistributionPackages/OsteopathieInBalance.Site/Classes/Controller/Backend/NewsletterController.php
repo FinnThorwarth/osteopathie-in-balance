@@ -552,6 +552,7 @@ class NewsletterController extends AbstractModuleController
                 'id' => $node->aggregateId->value,
                 'title' => (string)$node->getProperty('title'),
                 'subject' => $this->newsletterService->subjectOf($node),
+                'attachments' => implode(', ', array_map(static fn ($resource): string => $resource->getFilename(), $this->newsletterService->attachmentsOf($node))),
                 'publishedAt' => $publishedAt instanceof \DateTimeInterface ? $publishedAt : null,
                 'uri' => (string)$nodeUriBuilder->uriFor(NodeAddress::fromNode($node), Options::createForceAbsolute()),
                 'dispatch' => $dispatch,
