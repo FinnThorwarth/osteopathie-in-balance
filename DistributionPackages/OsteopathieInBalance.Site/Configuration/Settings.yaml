@@ -34,6 +34,14 @@ OsteopathieInBalance:
     newsletter:
       senderAddress: 'newsletter@osteopathie-in-balance.com'
       senderName: 'Osteopathie in Balance'
+      # SMTP login of the sender mailbox. The password belongs into
+      # Configuration/Production/Settings.yaml on the server, never into Git.
+      # While it is empty, the transport of Neos.SymfonyMailer is used.
+      smtp:
+        host: 'smtp.ionos.de'
+        port: 465
+        username: 'newsletter@osteopathie-in-balance.com'
+        password: ''
       baseUri: 'https://www.osteopathie-in-balance.com/'
       batchSize: 50
       pendingLifetimeDays: 14

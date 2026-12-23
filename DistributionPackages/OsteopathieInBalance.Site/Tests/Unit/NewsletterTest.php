@@ -63,4 +63,18 @@ final class NewsletterTest extends TestCase
         $text = $mail->htmlToPlaintext('<p>Praxis &amp; Familie</p><a href="###UNSUBSCRIBE_URL###">Abmelden</a>');
         self::assertSame("Praxis & Familie\nAbmelden <###UNSUBSCRIBE_URL###>", $text);
     }
+
+    public function testSmtpLoginIsOnlyUsedWithPassword(): void
+    {
+        $mail = new MailService();
+        $smtp = ['host' => 'smtp.example.org', 'port' => 465, 'username' => 'news@example.org', 'password' => ''];
+        self::assertNull($mail->createSmtpTransport([]));
+        self::assertNull($mail->createSmtpTransport($smtp));
+
+        $transport = $mail->createSmtpTransport(['password' => 'p@ss:w/rd#'] + $smtp);
+        self::assertNotNull($transport);
+        self::assertSame('smtps://smtp.example.org', (string)$transport);
+        self::assertSame('news@example.org', $transport->getUsername());
+        self::assertSame('p@ss:w/rd#', $transport->getPassword());
+    }
 }

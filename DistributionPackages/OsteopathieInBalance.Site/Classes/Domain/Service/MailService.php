@@ -6,6 +6,8 @@ namespace OsteopathieInBalance\Site\Domain\Service;
 
 use Neos\Flow\Annotations as Flow;
 use Neos\SymfonyMailer\Service\MailerService;
+use Symfony\Component\Mailer\Mailer;
+use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
 
@@ -21,6 +23,8 @@ class MailService
 
     #[Flow\InjectConfiguration(path: 'newsletter', package: 'OsteopathieInBalance.Site')]
     protected array $settings = [];
+
+    private ?Mailer $smtpMailer = null;
 
     /**
      * @param array<string, string> $extraHeaders
@@ -52,7 +56,39 @@ class MailService
             $mail->getHeaders()->addTextHeader($name, $value);
         }
 
-        $this->mailerService->getMailer()->send($mail);
+        $this->getMailer()->send($mail);
+    }
+
+    /**
+     * The newsletter signs in with its own mailbox once a password is set.
+     * Without one (e.g. MailHog in development) the site-wide transport is used.
+     */
+    private function getMailer(): Mailer
+    {
+        $transport = $this->createSmtpTransport($this->settings['smtp'] ?? []);
+        if ($transport === null) {
+            return $this->mailerService->getMailer();
+        }
+
+        // Kept for the whole batch, so not every mail needs a new login.
+        return $this->smtpMailer ??= $this->mailerService->getMailer($transport);
+    }
+
+    /**
+     * @param array<string, mixed> $smtp
+     */
+    public function createSmtpTransport(array $smtp): ?EsmtpTransport
+    {
+        if (empty($smtp['password'])) {
+            return null;
+        }
+
+        $transport = new EsmtpTransport((string)$smtp['host'], (int)$smtp['port']);
+        $transport->setRequireTls(true);
+        $transport->setUsername((string)$smtp['username']);
+        $transport->setPassword((string)$smtp['password']);
+
+        return $transport;
     }
 
     /**

@@ -29,6 +29,16 @@ Der mitgelieferte Neos-Inhalt enthält das Archiv unter `/newsletter`. Bei einer
 
 Vor dem ersten Versand die öffentliche Adresse unter `OsteopathieInBalance.Site.newsletter.baseUri`, den Absender und den Mailtransport von Neos.SymfonyMailer prüfen. Die Voreinstellung verwendet `https://www.osteopathie-in-balance.com/` und `newsletter@osteopathie-in-balance.com`. Die Anschrift der Mailvorlage stammt aus dem Impressum. Für den Datenschutztext die Speicherung von E-Mail-Adresse, optionalem Namen, Listen, Zeitpunkten und IP-Adressen sowie die Löschfristen berücksichtigen.
 
+Der Newsletter meldet sich per SMTP mit dem Postfach `newsletter@osteopathie-in-balance.com` an (`smtp.ionos.de`, Port 465, TLS). Dafür das Passwort des Postfachs auf dem Server in `Configuration/Production/Settings.yaml` ergänzen und den Cache leeren. Es gehört nicht ins Git. Ohne Passwort gilt der Mailtransport von Neos.SymfonyMailer. Das Kontaktformular verwendet immer diesen.
+
+```yaml
+OsteopathieInBalance:
+  Site:
+    newsletter:
+      smtp:
+        password: 'PASSWORT_DES_POSTFACHS'
+```
+
 Die folgenden Cronjobs verwenden das Projektverzeichnis als Arbeitsverzeichnis. Pro Durchlauf werden bis zu 50 Mails je Ausgabe versendet. Der zweite Job entfernt offene Anmeldungen nach 14 Tagen und abgemeldete Einträge nach drei Jahren. Beide Fristen und die Paketgröße stehen in der Newsletter-Konfiguration.
 
 ```cron
