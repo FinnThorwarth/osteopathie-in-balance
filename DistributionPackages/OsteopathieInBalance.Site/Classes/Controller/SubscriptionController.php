@@ -94,19 +94,20 @@ class SubscriptionController extends ActionController
             }
         }
 
-        return $this->renderPage('Bitte prüfen Sie Ihr Postfach', 'Bei einer neuen Anmeldung erhalten Sie eine E-Mail. Öffnen Sie den Link und bestätigen Sie dort Ihre Anmeldung. Erst dann erhalten Sie den Newsletter.');
+        return $this->renderPage('Bitte prüfen Sie Ihr Postfach', 'Bei einer neuen Anmeldung erhalten Sie eine E-Mail. Bestätigen Sie Ihre Anmeldung mit einem Klick auf den Link darin. Erst dann erhalten Sie den Newsletter.');
     }
 
-    // Mail scanners may prefetch links. Only an explicit POST changes consent.
+    // One click in the mail is enough: the page submits itself. Consent still changes
+    // only on POST, because mail scanners prefetch links. The button is the no-JS fallback.
     public function confirmAction(string $token): ResponseInterface
     {
         $membership = $this->subscriptionService->pending($token);
         if ($membership === null) {
-            return $this->renderPage('Link nicht mehr gültig', 'Dieser Link wurde schon verwendet oder ist abgelaufen. Bei Bedarf können Sie sich erneut anmelden.');
+            return $this->renderPage('Link nicht mehr gültig', 'Dieser Link wurde schon verwendet oder ist abgelaufen. Wenn Sie Ihre Anmeldung bereits bestätigt haben, ist nichts weiter zu tun. Sonst können Sie sich erneut anmelden.');
         }
         $list = $membership->getNewsletterList()->getName();
         if ($this->request->getHttpRequest()->getMethod() !== 'POST') {
-            return $this->renderPage('Anmeldung bestätigen', 'Möchten Sie den Newsletter ' . ($list === 'Newsletter' ? '' : '„' . $list . '“ ') . 'von Osteopathie in Balance erhalten?', 'Ja, Newsletter abonnieren');
+            return $this->renderPage('Anmeldung bestätigen', 'Möchten Sie den Newsletter ' . ($list === 'Newsletter' ? '' : '„' . $list . '“ ') . 'von Osteopathie in Balance erhalten?', 'Ja, Newsletter abonnieren', true);
         }
         $this->subscriptionService->confirm($membership, $this->clientIp());
 
@@ -139,7 +140,7 @@ class SubscriptionController extends ActionController
      * Neos.Neos:Page is an Http.Message, so Fusion hands back a full response
      * — Flow passes a ResponseInterface returned by an action straight through.
      */
-    private function renderPage(string $headline, string $message, string $button = ''): ResponseInterface
+    private function renderPage(string $headline, string $message, string $button = '', bool $autoSubmit = false): ResponseInterface
     {
         $this->view->setFusionPath('newsletterMessage');
         // Nothing here is cacheable: the page differs per outcome, not per node
@@ -151,6 +152,7 @@ class SubscriptionController extends ActionController
             'headline' => $headline,
             'message' => $message,
             'button' => $button,
+            'autoSubmit' => $autoSubmit,
             'newsletterResponse' => true,
         ]);
 

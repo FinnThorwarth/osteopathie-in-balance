@@ -22,6 +22,7 @@ prototype(OsteopathieInBalance.Site:Document.NewsletterMessage) < prototype(Thor
                 <form @if={button} method="post">
                     <button type="submit" class="oib-action">{button}</button>
                 </form>
+                <script @if={autoSubmit}>document.querySelector('.oib-message form').submit()</script>
                 <a @if={!button} class="oib-action" href="/">Zur Startseite</a>
             </section>
         `

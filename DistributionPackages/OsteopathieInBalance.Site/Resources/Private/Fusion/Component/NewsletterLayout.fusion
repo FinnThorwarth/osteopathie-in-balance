@@ -35,8 +35,10 @@ prototype(OsteopathieInBalance.Site:Newsletter.Layout) < prototype(Neos.Fusion:C
                                 {props.content}
                             </td></tr>
                             <tr><td class="oib-pad" style="background:#084996;color:#ffffff;padding:26px 36px;text-align:center;font:13px/1.7 Poppins,Arial,sans-serif;">
-                                <strong>Osteopathie in Balance · Anna-Liesa Rixgens</strong><br />
-                                Fürstenrieder Straße 4a · 80687 München<br />
+                                <strong>Praxis Osteopathie in Balance GmbH</strong><br />
+                                Geschäftsführer Ulrich Hahn · Geschäftsleitung Anna-Liesa Rixgens<br />
+                                Bahnhofstraße 108 · 82166 Gräfelfing<br />
+                                Telefon: <a href="tel:+4915155784073" style="color:#ffffff;">+49 (0) 151 55784073</a><br />
                                 <a href="mailto:mail@osteopathie-in-balance.com" style="color:#ffffff;">mail@osteopathie-in-balance.com</a>
                                 <div style="margin:14px 0;">{props.footerNote}</div>
                                 <a href={props.base + '/impressum'} style="color:#ffffff;">Impressum</a> · <a href={props.base + '/datenschutz'} style="color:#ffffff;">Datenschutz</a>

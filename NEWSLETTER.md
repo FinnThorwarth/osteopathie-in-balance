@@ -12,7 +12,7 @@ Unter **Inhaltsverwaltung › Newsletter** lassen sich Empfänger suchen, per CS
 4. Im Reiter **Versand** eine Testmail an die eigene Adresse schicken. Links, Inhalt, Empfängerzahl und Liste prüfen. Der Abmeldelink in der Testmail enthält einen Testwert.
 5. Mit **Versenden** die Ausgabe in die Warteschlange stellen. Vor jeder Zustellung prüft der Versand erneut die aktive Mitgliedschaft.
 
-Jede Online-Anmeldung erhält einen eigenen Link für genau eine Liste. Erst die Bestätigung auf der verlinkten Seite aktiviert die Mitgliedschaft. Die Abmeldung gilt ebenfalls pro Liste. Der manuelle Eintrag und der CSV-Import versenden keine Bestätigungsmails. Nur mit bereits dokumentierter Einwilligung als bestätigt markieren.
+Jede Online-Anmeldung erhält einen eigenen Link für genau eine Liste. Ein Klick auf diesen Link aktiviert die Mitgliedschaft: Die Seite sendet die Bestätigung per JavaScript selbst ab, ohne JavaScript erscheint ein Button. Der reine Seitenaufruf bestätigt nichts, damit Link-Prüfungen von Mailprogrammen keine Anmeldung auslösen. Die Abmeldung gilt ebenfalls pro Liste. Der manuelle Eintrag und der CSV-Import versenden keine Bestätigungsmails. Nur mit bereits dokumentierter Einwilligung als bestätigt markieren.
 
 ## Inbetriebnahme
 
