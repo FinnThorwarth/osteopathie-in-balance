@@ -32,7 +32,7 @@ Neos:
 OsteopathieInBalance:
   Site:
     newsletter:
-      senderAddress: 'mail@osteopathie-in-balance.com'
+      senderAddress: 'newsletter@osteopathie-in-balance.com'
       senderName: 'Osteopathie in Balance'
       baseUri: 'https://www.osteopathie-in-balance.com/'
       batchSize: 50
