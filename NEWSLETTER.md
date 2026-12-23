@@ -4,7 +4,7 @@
 
 Unter **Inhaltsverwaltung › Newsletter** lassen sich Empfänger suchen, per CSV importieren oder exportieren und mehreren Listen zuordnen. Weitere Listen entstehen im Reiter **Listen**. Die Option **Anmeldung über die Website erlauben** macht eine Liste im Formular auswählbar. Die Standardliste ist immer offen.
 
-Das Formular über dem Footer meldet für die Standardliste an. Ein Inhaltselement **Newsletter-Anmeldung** in der Hauptspalte ersetzt dieses Formular auf der jeweiligen Seite. Im Inspektor lassen sich Einleitung, Namensfeld und Empfängerliste einstellen. Ohne Listenauswahl gilt die jeweils aktuelle Standardliste.
+Über dem Footer steht auf allen Seiten ein Button, der auf die Newsletter-Seite `/praxis/newsletter` verweist. Das Anmeldeformular selbst ist das Inhaltselement **Newsletter-Anmeldung**. Auf Seiten, die es in der Hauptspalte enthalten, entfällt der Button. Im Inspektor lassen sich Einleitung, Namensfeld und Empfängerliste einstellen. Ohne Listenauswahl gilt die jeweils aktuelle Standardliste.
 
 1. Unter der Seite **Newsletter** vom Typ **Newsletter-Archiv** eine Unterseite vom Typ **Newsletter** anlegen.
 2. Betreff, Vorschautext, Unterzeile und Empfängerliste im Inspektor festlegen. Text, Überschriften und Buttons bilden die Ausgabe. Ohne Betreff gilt der Seitentitel.
@@ -27,7 +27,7 @@ Aus dem Projektverzeichnis mit dem Produktionskontext der Installation ausführe
 
 Der mitgelieferte Neos-Inhalt enthält das Archiv unter `/newsletter`. Bei einer bestehenden Installation ohne Archiv einmal eine Seite vom Typ **Newsletter-Archiv** mit dem Pfadsegment `newsletter` unter der Startseite anlegen, im Menü verbergen und das Formular als Inhalt einfügen. Die bestehende Website dafür nicht neu importieren.
 
-Vor dem ersten Versand die öffentliche Adresse unter `OsteopathieInBalance.Site.newsletter.baseUri`, den Absender und den Mailtransport von Neos.SymfonyMailer prüfen. Die Voreinstellung verwendet `https://www.osteopathie-in-balance.com/` und `mail@osteopathie-in-balance.com`. Die Anschrift der Mailvorlage stammt aus dem Impressum. Für den Datenschutztext die Speicherung von E-Mail-Adresse, optionalem Namen, Listen, Zeitpunkten und IP-Adressen sowie die Löschfristen berücksichtigen.
+Vor dem ersten Versand die öffentliche Adresse unter `OsteopathieInBalance.Site.newsletter.baseUri`, den Absender und den Mailtransport von Neos.SymfonyMailer prüfen. Die Voreinstellung verwendet `https://www.osteopathie-in-balance.com/` und `newsletter@osteopathie-in-balance.com`. Die Anschrift der Mailvorlage stammt aus dem Impressum. Für den Datenschutztext die Speicherung von E-Mail-Adresse, optionalem Namen, Listen, Zeitpunkten und IP-Adressen sowie die Löschfristen berücksichtigen.
 
 Die folgenden Cronjobs verwenden das Projektverzeichnis als Arbeitsverzeichnis. Pro Durchlauf werden bis zu 50 Mails je Ausgabe versendet. Der zweite Job entfernt offene Anmeldungen nach 14 Tagen und abgemeldete Einträge nach drei Jahren. Beide Fristen und die Paketgröße stehen in der Newsletter-Konfiguration.
 

@@ -32,6 +32,18 @@ prototype(OsteopathieInBalance.Site:Component.NewsletterSignupForm) < prototype(
     `
 }
 
+# Site-wide hint above the footer: just a link to the newsletter page.
+prototype(OsteopathieInBalance.Site:Component.NewsletterHint) < prototype(Neos.Fusion:Component) {
+    href = '/praxis/newsletter'
+    label = 'Newsletter abonnieren'
+
+    renderer = afx`
+        <div class="oib-hint">
+            <a class="oib-hint-button" href={props.href}>{props.label}</a>
+        </div>
+    `
+}
+
 prototype(Thorwarth.BaseSite:Document.AbstractPage) {
     @cache.entryTags.signup = ${Neos.Caching.descendantOfTag(q(documentNode).children('main'))}
     head.stylesheets.newsletter = afx`
@@ -41,7 +53,7 @@ prototype(Thorwarth.BaseSite:Document.AbstractPage) {
 
 prototype(Thorwarth.BaseSite:Component.Organism.Footer) {
     @process.signup = Neos.Fusion:Join {
-        form = OsteopathieInBalance.Site:Component.NewsletterSignupForm {
+        hint = OsteopathieInBalance.Site:Component.NewsletterHint {
             @if.normalPage = ${!newsletterResponse && !q(documentNode).children('main').children('[instanceof OsteopathieInBalance.Site:Content.NewsletterForm]').count()}
         }
         footer = ${value}
