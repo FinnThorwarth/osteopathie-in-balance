@@ -1,0 +1,17 @@
+{namespace neos=Neos\Neos\ViewHelpers}
+<!-- The module's three views. Neos' Lite stylesheet has no tab component, so
+     these are buttons in a row, the active one filled. -->
+<div class="oib-tabs">
+	<f:if condition="{active} == 'subscribers'">
+		<f:then><f:link.action action="index" class="neos-button neos-button-primary"><i class="fas fa-users icon-white"></i> Empfänger</f:link.action></f:then>
+		<f:else><f:link.action action="index" class="neos-button"><i class="fas fa-users"></i> Empfänger</f:link.action></f:else>
+	</f:if>
+	<f:if condition="{active} == 'lists'">
+		<f:then><f:link.action action="lists" class="neos-button neos-button-primary"><i class="fas fa-list-ul icon-white"></i> Listen</f:link.action></f:then>
+		<f:else><f:link.action action="lists" class="neos-button"><i class="fas fa-list-ul"></i> Listen</f:link.action></f:else>
+	</f:if>
+	<f:if condition="{active} == 'dispatches'">
+		<f:then><f:link.action action="dispatches" class="neos-button neos-button-primary"><i class="fas fa-paper-plane icon-white"></i> Versand</f:link.action></f:then>
+		<f:else><f:link.action action="dispatches" class="neos-button"><i class="fas fa-paper-plane"></i> Versand</f:link.action></f:else>
+	</f:if>
+</div>

@@ -1,0 +1,49 @@
+prototype(OsteopathieInBalance.Site:Component.NewsletterSignupForm) < prototype(Neos.Fusion:Component) {
+    intro = 'Neuigkeiten aus meiner Praxis und Hinweise auf Veranstaltungen direkt in Ihr Postfach.'
+    askForName = false
+    list = ''
+
+    renderer = afx`
+        <section class="oib-signup">
+            <div class="oib-signup-inner">
+                <div>
+                    <span class="oib-kicker">Newsletter</span>
+                    <h2>Post aus der Praxis</h2>
+                    <div class="oib-intro">{props.intro}</div>
+                </div>
+                <form method="post" action="/newsletter/anmelden">
+                    <input @if={props.list} type="hidden" name="list" value={props.list} />
+                    <label @if={props.askForName} class="oib-field">Name (optional)
+                        <input type="text" name="name" autocomplete="name" maxlength="100" />
+                    </label>
+                    <label class="oib-field">E-Mail-Adresse
+                        <input type="email" name="email" required autocomplete="email" maxlength="254" placeholder="name@beispiel.de" />
+                    </label>
+                    <div hidden aria-hidden="true"><label>Bitte leer lassen<input type="text" name="webseite" tabindex="-1" autocomplete="off" /></label></div>
+                    <label class="oib-consent">
+                        <input type="checkbox" name="datenschutz" value="1" required />
+                        <span>Ich möchte den Newsletter erhalten und habe die <a href="/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen.</span>
+                    </label>
+                    <button class="oib-action" type="submit">Newsletter abonnieren</button>
+                    <p class="oib-help">Sie erhalten eine E-Mail zur Bestätigung. Sie können sich über den Link in jeder Ausgabe wieder abmelden.</p>
+                </form>
+            </div>
+        </section>
+    `
+}
+
+prototype(Thorwarth.BaseSite:Document.AbstractPage) {
+    @cache.entryTags.signup = ${Neos.Caching.descendantOfTag(q(documentNode).children('main'))}
+    head.stylesheets.newsletter = afx`
+        <link rel="stylesheet" href={StaticResource.uri('OsteopathieInBalance.Site', 'Public/Styles/Newsletter.css')} />
+    `
+}
+
+prototype(Thorwarth.BaseSite:Component.Organism.Footer) {
+    @process.signup = Neos.Fusion:Join {
+        form = OsteopathieInBalance.Site:Component.NewsletterSignupForm {
+            @if.normalPage = ${!newsletterResponse && !q(documentNode).children('main').children('[instanceof OsteopathieInBalance.Site:Content.NewsletterForm]').count()}
+        }
+        footer = ${value}
+    }
+}

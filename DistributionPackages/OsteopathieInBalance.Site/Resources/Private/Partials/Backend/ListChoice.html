@@ -1,0 +1,16 @@
+<!-- Which lists a new or imported address goes on. Only with more than one
+     list; otherwise the default list, without asking. -->
+<f:if condition="{severalLists}">
+	<div class="neos-control-group">
+		<label class="neos-control-label">Listen</label>
+		<div class="neos-controls">
+			<f:for each="{lists}" as="choiceList">
+				<label class="neos-checkbox" for="list-{choiceList.identifier}">
+					<f:form.checkbox name="lists[]" id="list-{choiceList.identifier}" value="{choiceList.identifier}" checked="{choiceList.default}" />
+					<span>{choiceList.name}<f:if condition="{choiceList.default}"> <span class="oib-muted">(Standardliste)</span></f:if></span>
+				</label>
+			</f:for>
+			<p class="neos-help-block">Nichts angehakt bedeutet: die Standardliste.</p>
+		</div>
+	</div>
+</f:if>

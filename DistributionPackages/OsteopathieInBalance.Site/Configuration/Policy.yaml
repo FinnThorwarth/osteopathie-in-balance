@@ -1,0 +1,12 @@
+privilegeTargets:
+  'Neos\Flow\Security\Authorization\Privilege\Method\MethodPrivilege':
+    'OsteopathieInBalance.Site:Backend.Newsletter':
+      label: 'Newsletter-Modul im Backend (Empfänger, Testmail, Warteschlange)'
+      matcher: 'method(OsteopathieInBalance\Site\Controller\Backend\NewsletterController->.*Action())'
+
+roles:
+  'Neos.Neos:AbstractEditor':
+    privileges:
+      -
+        privilegeTarget: 'OsteopathieInBalance.Site:Backend.Newsletter'
+        permission: GRANT

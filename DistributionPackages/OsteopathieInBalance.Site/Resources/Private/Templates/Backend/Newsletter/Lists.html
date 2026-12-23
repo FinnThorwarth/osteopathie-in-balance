@@ -1,0 +1,95 @@
+{namespace neos=Neos\Neos\ViewHelpers}
+<f:layout name="BackendSubModule" />
+
+<f:section name="content">
+	<f:render partial="Backend/NewsletterTabs" arguments="{active: 'lists'}" />
+
+	<div class="neos-row-fluid">
+		<p class="oib-hint">
+			Mehrere Listen sind optional. Solange es nur die <b>Standardliste</b> gibt, sieht das Modul aus wie immer.
+			Eine weitere Liste (etwa für Veranstaltungen) bekommt nur die Newsletter, bei denen sie im Inspector
+			unter <b>E-Mail › Empfängerliste</b> gewählt ist. Wer sich über den Link in einer Mail abmeldet, verlässt nur
+			die Liste dieser Mail. Die Bestätigung per Link gilt für jede Liste einzeln.
+		</p>
+
+		<table class="neos-table oib-lists">
+			<thead>
+				<tr>
+					<th>Liste</th>
+					<th>Empfänger</th>
+					<th>Wartet auf Bestätigung</th>
+					<th>Abgemeldet</th>
+					<th>Anmeldung über die Website</th>
+					<th>&nbsp;</th>
+				</tr>
+			</thead>
+			<tbody>
+				<f:for each="{rows}" as="row" iteration="it">
+					<tr>
+						<td>
+							<f:link.action action="index" arguments="{list: row.list.identifier}" title="Adressen dieser Liste anzeigen">{row.list.name}</f:link.action>
+							<f:if condition="{row.list.default}"> <span class="neos-label neos-label-info">Standardliste</span></f:if>
+							<f:if condition="{row.list.description}"><br /><span class="oib-muted">{row.list.description}</span></f:if>
+						</td>
+						<td>{row.receiving}</td>
+						<td>{row.pending}</td>
+						<td>{row.unsubscribed}</td>
+						<td>
+							<f:if condition="{row.list.openForSignup}">
+								<f:then><i class="fas fa-check"></i> <span class="oib-muted">Kennung <code>{row.list.identifier}</code></span></f:then>
+								<f:else><span class="oib-muted">nur von Hand</span></f:else>
+							</f:if>
+						</td>
+						<td class="neos-action">
+							<div class="neos-pull-right">
+								<f:link.action action="editList" arguments="{newsletterList: row.list}" class="neos-button" title="Bearbeiten" additionalAttributes="{data-neos-toggle: 'tooltip'}"><i class="fas fa-pencil-alt"></i></f:link.action>
+								<f:if condition="{row.list.default}">
+									<f:else>
+										<f:form action="makeDefaultList" arguments="{newsletterList: row.list}" class="neos-inline">
+											<button type="submit" class="neos-button" title="Zur Standardliste machen – für die Anmeldung unten auf jeder Seite und jeden Newsletter ohne eigene Liste" data-neos-toggle="tooltip"><i class="fas fa-star"></i></button>
+										</f:form>
+										<button class="neos-button neos-button-danger" title="Löschen" data-toggle="modal" href="#list-{it.index}" data-neos-toggle="tooltip"><i class="fas fa-trash-alt icon-white"></i></button>
+										<div class="neos-hide" id="list-{it.index}">
+											<div class="neos-modal-centered">
+												<div class="neos-modal-content">
+													<div class="neos-modal-header">
+														<button type="button" class="neos-close neos-button" data-dismiss="modal"></button>
+														<div class="neos-header">Liste „{row.list.name}“ löschen?</div>
+														<div>
+															<div class="neos-subheader">
+																<p>
+																	Die Adressen bleiben eingetragen, sie stehen nur nicht mehr auf dieser Liste – wer auf keiner
+																	anderen steht, bekommt dann gar keinen Newsletter mehr. Die Nachweise, wann jemand dieser Liste
+																	zugestimmt hat, gehen mit. Newsletter, die bei „Empfängerliste“ diese Liste gewählt haben,
+																	lassen sich erst wieder versenden, wenn dort eine andere gewählt ist.<br />
+																	Das lässt sich nicht rückgängig machen.
+																</p>
+															</div>
+														</div>
+													</div>
+													<div class="neos-modal-footer">
+														<a href="#" class="neos-button" data-dismiss="modal">Abbrechen</a>
+														<f:form action="deleteList" arguments="{newsletterList: row.list}" class="neos-inline">
+															<button type="submit" class="neos-button neos-button-danger">Ja, löschen</button>
+														</f:form>
+													</div>
+												</div>
+											</div>
+											<div class="neos-modal-backdrop neos-in"></div>
+										</div>
+									</f:else>
+								</f:if>
+							</div>
+						</td>
+					</tr>
+				</f:for>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="neos-footer">
+		<f:link.action action="newList" class="neos-button neos-button-primary">Neue Liste</f:link.action>
+	</div>
+
+	<f:render partial="Backend/NewsletterStyles" />
+</f:section>

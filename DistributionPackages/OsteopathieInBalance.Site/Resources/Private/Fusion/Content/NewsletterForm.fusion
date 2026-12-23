@@ -1,0 +1,13 @@
+##
+# Newsletter sign-up as page content — thin wrapper around the shared card so
+# the Newsletter page and the site-wide section can never drift apart.
+#
+prototype(OsteopathieInBalance.Site:Content.NewsletterForm) < prototype(Neos.Neos:ContentComponent) {
+    renderer = OsteopathieInBalance.Site:Component.NewsletterSignupForm {
+        intro = Neos.Neos:Editable {
+            property = 'intro'
+        }
+        askForName = ${q(node).property('askForName')}
+        list = ${q(node).property('recipientList')}
+    }
+}

@@ -1,7 +1,35 @@
-# Include routes from Thorwarth.BaseSite
+##
+# Newsletter opt-in and unsubscribe.
+#
+# Declared before the Neos subroutes so the fixed newsletter paths are not
+# swallowed by the node routing.
+#
 -
-  name: 'Thorwarth.BaseSite'
-  uriPattern: '<Thorwarth.BaseSiteSubroutes>'
-  subRoutes:
-    'Thorwarth.BaseSiteSubroutes':
-      package: 'Thorwarth.BaseSite'
+  name: 'Newsletter subscribe'
+  uriPattern: 'newsletter/anmelden'
+  httpMethods: ['POST']
+  defaults:
+    '@package': 'OsteopathieInBalance.Site'
+    '@controller': 'Subscription'
+    '@action': 'subscribe'
+    '@format': 'html'
+
+-
+  name: 'Newsletter confirm'
+  uriPattern: 'newsletter/bestaetigen/{token}'
+  httpMethods: [GET, POST]
+  defaults:
+    '@package': 'OsteopathieInBalance.Site'
+    '@controller': 'Subscription'
+    '@action': 'confirm'
+    '@format': 'html'
+
+-
+  name: 'Newsletter unsubscribe'
+  uriPattern: 'newsletter/abmelden/{token}'
+  httpMethods: [GET, POST]
+  defaults:
+    '@package': 'OsteopathieInBalance.Site'
+    '@controller': 'Subscription'
+    '@action': 'unsubscribe'
+    '@format': 'html'

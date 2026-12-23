@@ -1,0 +1,66 @@
+{namespace neos=Neos\Neos\ViewHelpers}
+<f:layout name="BackendSubModule" />
+
+<f:section name="subtitle">
+	<h2>{subscriber.email}</h2>
+</f:section>
+
+<f:section name="content">
+	<f:form action="update" arguments="{subscriber: subscriber}" class="oib-form">
+		<div class="neos-row-fluid">
+			<fieldset class="neos-span6">
+				<div class="neos-control-group">
+					<label class="neos-control-label">Status der Adresse</label>
+					<div class="neos-controls">
+						<f:render partial="Backend/SubscriberStatus" arguments="{subscriber: subscriber, statusLabels: statusLabels}" />
+						<f:if condition="{subscriber.confirmedAt}">
+							<span class="oib-muted">
+								bestätigt <f:format.date format="d.m.Y H:i">{subscriber.confirmedAt}</f:format.date>
+								<f:if condition="{subscriber.confirmationIp}"><f:then>· IP {subscriber.confirmationIp}</f:then><f:else>· von Hand</f:else></f:if>
+							</span>
+						</f:if>
+					</div>
+				</div>
+				<div class="neos-control-group">
+					<label class="neos-control-label" for="name">Name</label>
+					<div class="neos-controls">
+						<f:form.textfield name="name" id="name" value="{subscriber.name}" class="neos-span12" />
+					</div>
+				</div>
+				<div class="neos-control-group">
+					<label class="neos-control-label">Listen</label>
+					<div class="neos-controls">
+						<f:for each="{listRows}" as="row">
+							<label class="neos-checkbox" for="list-{row.list.identifier}">
+								<f:form.checkbox name="lists[]" id="list-{row.list.identifier}" value="{row.list.identifier}" checked="{row.checked}" />
+								<span>
+									{row.list.name}
+									<f:if condition="{row.membership}">
+										<span class="oib-muted">
+											<f:switch expression="{row.membership.status}">
+												<f:case value="active">· seit <f:format.date format="d.m.Y">{row.membership.confirmedAt}</f:format.date><f:if condition="{row.membership.confirmationIp}"><f:then> (Opt-in-Link)</f:then><f:else> (von Hand)</f:else></f:if></f:case>
+												<f:case value="pending">· wartet seit <f:format.date format="d.m.Y">{row.membership.createdAt}</f:format.date> auf Bestätigung</f:case>
+												<f:case value="unsubscribed">· abgemeldet <f:format.date format="d.m.Y">{row.membership.unsubscribedAt}</f:format.date></f:case>
+											</f:switch>
+										</span>
+									</f:if>
+								</span>
+							</label>
+						</f:for>
+						<p class="neos-help-block">
+							Eine neu angehakte Liste gilt sofort als bestätigt – wie bei „Adresse eintragen“ liegt der Nachweis
+							der Einwilligung dann bei Ihnen. Ein entferntes Häkchen meldet die Adresse von dieser Liste ab;
+							ohne jede Liste ist sie abgemeldet.
+						</p>
+					</div>
+				</div>
+			</fieldset>
+		</div>
+		<div class="neos-footer">
+			<f:link.action action="index" class="neos-button">Abbrechen</f:link.action>
+			<button type="submit" class="neos-button neos-button-primary">Speichern</button>
+		</div>
+	</f:form>
+
+	<f:render partial="Backend/NewsletterStyles" />
+</f:section>

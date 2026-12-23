@@ -1,0 +1,23 @@
+##############################################
+####  Site package entry point            ####
+####  Auto-included via Settings.yaml     ####
+##############################################
+
+include: Component/**/*.fusion
+include: Content/**/*.fusion
+include: Document/**/*.fusion
+
+# The outer Neos cache otherwise serves the first variant requested for both URLs.
+root {
+    @cache.entryIdentifier.newsletterVariant = ${request.httpRequest.queryParams.variant == 'email' ? 'email' : 'web'}
+    @cache.entryTags.newsletterContent = ${Neos.Caching.descendantOfTag(documentNode)}
+    @cache.entryTags.newsletterContent.@if.mail = ${request.httpRequest.queryParams.variant == 'email'}
+    newsletterEmail = Neos.Fusion:Matcher {
+        @position = 'start'
+        condition = ${q(documentNode).is('[instanceof OsteopathieInBalance.Site:Document.Newsletter]') && request.httpRequest.queryParams.variant == 'email'}
+        type = 'OsteopathieInBalance.Site:Document.Newsletter.Email'
+    }
+}
+
+# The backend uses the same rendering without an HTTP round trip.
+newsletterEmail = OsteopathieInBalance.Site:Document.Newsletter.Email

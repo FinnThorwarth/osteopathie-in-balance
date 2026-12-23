@@ -1,0 +1,60 @@
+'OsteopathieInBalance.Site:Content.NewsletterForm':
+  superTypes:
+    'Neos.Neos:Content': true
+  ui:
+    label: 'Newsletter-Anmeldung'
+    icon: 'icon-envelope'
+    group: 'newsletter'
+    inspector:
+      groups:
+        content:
+          label: 'Texte'
+          position: 10
+  properties:
+    intro:
+      type: string
+      defaultValue: 'Neuigkeiten aus meiner Praxis und Hinweise auf Veranstaltungen direkt in Ihr Postfach.'
+      ui:
+        label: 'Einleitung'
+        inlineEditable: true
+        inline:
+          editorOptions:
+            placeholder: 'Was erwartet die Abonnenten?'
+            formatting:
+              strong: true
+              em: true
+              p: true
+              a: true
+    askForName:
+      type: boolean
+      defaultValue: true
+      ui:
+        label: 'Namensfeld anzeigen'
+        reloadIfChanged: true
+        inspector:
+          group: 'content'
+          position: 10
+    recipientList:
+      type: string
+      ui:
+        label: 'Empfängerliste'
+        reloadIfChanged: true
+        inspector:
+          group: 'content'
+          position: 20
+          editor: 'Neos.Neos/Inspector/Editors/SelectBoxEditor'
+          editorOptions:
+            allowEmpty: true
+            placeholder: 'Standardliste'
+            dataSourceIdentifier: 'oib-newsletter-lists'
+            dataSourceAdditionalData:
+              openForSignup: true
+        help:
+          message: 'In welche Liste das Formular einträgt. Zur Auswahl stehen die Listen, für die im Newsletter-Modul die Anmeldung über die Website erlaubt ist.'
+
+'Thorwarth.BaseSite:Document.AbstractPage':
+  childNodes:
+    main:
+      constraints:
+        nodeTypes:
+          'OsteopathieInBalance.Site:Content.NewsletterForm': true

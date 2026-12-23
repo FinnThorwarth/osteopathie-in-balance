@@ -38,7 +38,7 @@ prototype(Thorwarth.BaseSite:Geo.Company) < prototype(Neos.Fusion:DataStructure)
         node = ${q(site).find('#' + branding.company.locationsPage).get(0)}
         absolute = true
         format = 'html'
-        @if.configured = ${branding.company.locationsPage ? true : false}
+        @if.configured = ${branding.company.locationsPage && q(site).find('#' + branding.company.locationsPage).count() > 0}
     }
     logoUri = Neos.Fusion:ResourceUri {
         path = ${'resource://Thorwarth.BaseSite/' + branding.logo}

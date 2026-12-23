@@ -1,0 +1,71 @@
+prototype(OsteopathieInBalance.Site:Document.NewsletterArchive) < prototype(Thorwarth.BaseSite:Document.AbstractPage) {
+    @cache.entryTags.issues = ${Neos.Caching.descendantOfTag(documentNode)}
+    body.prototype(Thorwarth.BaseSite:Component.Organism.DoctolibWidget).@if.visible = false
+    body.content {
+        issues = ${q(documentNode).children('[instanceof OsteopathieInBalance.Site:Document.Newsletter]').get()}
+        renderer = afx`
+            {props.main}
+            <section @if={Array.length(props.issues)} class="oib-archive">
+                <h2>Frühere Ausgaben</h2>
+                <ul>
+                    <Neos.Fusion:Loop items={props.issues} itemName="issue">
+                        <li>
+                            <time @if={q(issue).property('publishedAt')}>{Date.format(q(issue).property('publishedAt'), 'd.m.Y')}</time>
+                            <Neos.Neos:NodeLink node={issue}>{String.htmlSpecialChars(q(issue).property('title'))}</Neos.Neos:NodeLink>
+                        </li>
+                    </Neos.Fusion:Loop>
+                </ul>
+            </section>
+        `
+    }
+}
+
+prototype(OsteopathieInBalance.Site:Document.Newsletter) < prototype(Thorwarth.BaseSite:Document.AbstractPage) {
+    body.content.main.prototype(Thorwarth.BaseSite:Content.Button) {
+        renderer >
+        renderer = afx`
+            <a @if={props.link} class="oib-action" href={props.link}>{props.label}</a>
+            <span @if={!props.link}>{props.label}</span>
+        `
+        @process.links = Neos.Neos:ConvertUris
+    }
+    body.content.renderer = afx`
+        <article class="oib-issue">
+            <span class="oib-kicker">Newsletter</span>
+            <h1>{String.htmlSpecialChars(q(documentNode).property('title'))}</h1>
+            <p @if={q(documentNode).property('motto')}>{String.htmlSpecialChars(q(documentNode).property('motto'))}</p>
+            {props.main}
+        </article>
+    `
+}
+
+# Read the published properties directly. This avoids cached website markup
+# and makes multi-column text read in order even in narrow mail clients.
+prototype(OsteopathieInBalance.Site:Document.Newsletter.Email) < prototype(OsteopathieInBalance.Site:Newsletter.Layout) {
+    title = ${q(documentNode).property('title')}
+    subtitle = ${q(documentNode).property('motto')}
+    preheader = ${q(documentNode).property('preheader') || q(documentNode).property('motto')}
+    content = Neos.Fusion:Loop {
+        items = ${q(documentNode).children('main').children().get()}
+        itemName = 'block'
+        itemRenderer = afx`
+            <h2 @if={q(block).property('title') || q(block).property('heading')} style="font:600 29px/1.2 Cormorant,Georgia,serif;color:#084996;margin:12px 0;">
+                {q(block).property('title') || q(block).property('heading')}
+            </h2>
+            <h3 @if={q(block).property('subheading')} style="font-size:19px;color:#122945;margin:10px 0;">{q(block).property('subheading')}</h3>
+            <div @if={q(block).property('columnLayout') == 'two-columns' || q(block).property('columnLayout') == 'three-columns'}>{q(block).property('textIntro')}</div>
+            <div @if={q(block).property('text1')}>{q(block).property('text1')}</div>
+            <div @if={q(block).property('columnLayout') == 'two-columns' || q(block).property('columnLayout') == 'three-columns'}>{q(block).property('text2')}</div>
+            <div @if={q(block).property('columnLayout') == 'three-columns'}>{q(block).property('text3')}</div>
+            <OsteopathieInBalance.Site:Newsletter.Button @if={q(block).property('link')} href={q(block).property('link')} label={q(block).property('label')} />
+        `
+        @process.links = Neos.Neos:ConvertUris {
+            absolute = true
+            forceConversion = true
+        }
+    }
+    footerNote = afx`
+        Sie erhalten diese E-Mail, weil Sie den Newsletter der Praxis abonniert haben.<br />
+        <a href="###UNSUBSCRIBE_URL###" style="color:#ffffff;text-decoration:underline;">Newsletter abmelden</a>
+    `
+}

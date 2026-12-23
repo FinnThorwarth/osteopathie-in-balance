@@ -1,0 +1,149 @@
+{namespace neos=Neos\Neos\ViewHelpers}
+<f:layout name="BackendSubModule" />
+
+<f:section name="content">
+	<f:render partial="Backend/NewsletterTabs" arguments="{active: 'subscribers'}" />
+
+	<div class="neos-row-fluid">
+		<f:form action="index">
+			<div class="neos-search-bar">
+				<f:spaceless>
+					<button class="neos-button"><i class="fas fa-search"></i></button>
+					<f:form.textfield type="search" name="searchTerm" placeholder="E-Mail oder Name" value="{searchTerm}" autofocus="autofocus" />
+					<f:form.hidden name="status" value="{status}" />
+					<f:form.hidden name="list" value="{list}" />
+					<f:link.action action="index" arguments="{status: status, list: list}" class="neos-button"><i class="fas fa-times"></i></f:link.action>
+				</f:spaceless>
+			</div>
+		</f:form>
+
+		<f:if condition="{severalLists}">
+			<div class="oib-status-filter oib-list-filter">
+				<span class="oib-filter-label">Liste:</span>
+				<f:link.action action="index" arguments="{status: status, searchTerm: searchTerm}" class="neos-button{f:if(condition: currentList, else: ' neos-button-primary')}">Alle Listen</f:link.action>
+				<f:for each="{lists}" as="filterList">
+					<f:link.action action="index" arguments="{status: status, searchTerm: searchTerm, list: filterList.identifier}" class="neos-button{f:if(condition: '{filterList.identifier} == {list}', then: ' neos-button-primary')}">{filterList.name}</f:link.action>
+				</f:for>
+			</div>
+		</f:if>
+
+		<div class="oib-status-filter">
+			<f:for each="{statusFilters}" as="filter">
+				<f:link.action action="index" arguments="{status: filter.key, searchTerm: searchTerm, list: list}" class="neos-button{f:if(condition: filter.active, then: ' neos-button-primary')}">{filter.label} <span class="neos-badge">{filter.count}</span></f:link.action>
+			</f:for>
+		</div>
+
+		<f:if condition="{subscribers -> f:count()} == 0">
+			<f:then>
+				<p class="oib-empty">
+					<f:if condition="{searchTerm}">
+						<f:then>Keine Adresse passt zu „{searchTerm}“.</f:then>
+						<f:else>Noch keine Adressen<f:if condition="{status}"> mit diesem Status</f:if>.</f:else>
+					</f:if>
+				</p>
+			</f:then>
+			<f:else>
+				<f:widget.paginate objects="{subscribers}" as="page" configuration="{itemsPerPage: itemsPerPage, insertAbove: 0, insertBelow: 1}">
+					<table class="neos-table oib-subscribers">
+						<thead>
+							<tr>
+								<th>E-Mail</th>
+								<th>Name</th>
+								<th>Status</th>
+								<f:if condition="{severalLists}"><th>Listen</th></f:if>
+								<th>Angemeldet</th>
+								<th>Bestätigt</th>
+								<th>&nbsp;</th>
+							</tr>
+						</thead>
+						<tbody>
+							<f:for each="{page}" as="subscriber" iteration="it">
+								<tr>
+									<td><a href="mailto:{subscriber.email}">{subscriber.email}</a></td>
+									<td>{subscriber.name}</td>
+									<td><f:render partial="Backend/SubscriberStatus" arguments="{subscriber: subscriber, statusLabels: statusLabels}" /></td>
+									<f:if condition="{severalLists}">
+										<td><f:render partial="Backend/SubscriberLists" arguments="{subscriber: subscriber}" /></td>
+									</f:if>
+									<td><f:format.date format="d.m.Y H:i">{subscriber.createdAt}</f:format.date></td>
+									<td>
+										<f:if condition="{subscriber.confirmedAt}">
+											<f:format.date format="d.m.Y H:i">{subscriber.confirmedAt}</f:format.date>
+											<f:if condition="{subscriber.confirmationIp}">
+												<f:then><span class="oib-muted" title="Opt-in-Link geklickt von {subscriber.confirmationIp}">· IP {subscriber.confirmationIp}</span></f:then>
+												<f:else><span class="oib-muted" title="Ohne Opt-in-Link bestätigt: Nachweis der Einwilligung liegt außerhalb des Systems">· von Hand</span></f:else>
+											</f:if>
+										</f:if>
+										<f:if condition="{subscriber.unsubscribedAt}">
+											<br /><span class="oib-muted">abgemeldet <f:format.date format="d.m.Y H:i">{subscriber.unsubscribedAt}</f:format.date></span>
+										</f:if>
+									</td>
+									<td class="neos-action">
+										<div class="neos-pull-right">
+											<f:link.action action="edit" arguments="{subscriber: subscriber}" class="neos-button" title="{f:if(condition: severalLists, then: 'Name und Listen bearbeiten', else: 'Bearbeiten')}" additionalAttributes="{data-neos-toggle: 'tooltip'}"><i class="fas fa-pencil-alt"></i></f:link.action>
+											<f:if condition="{subscriber.status} == 'confirmed'">
+												<f:then>
+													<f:form action="unsubscribe" arguments="{subscriber: subscriber, status: status, searchTerm: searchTerm, list: list}" class="neos-inline">
+														<button type="submit" class="neos-button" title="{f:if(condition: severalLists, then: 'Von allen Listen abmelden', else: 'Abmelden')} – bekommt keinen Newsletter mehr, der Eintrag bleibt als Nachweis" data-neos-toggle="tooltip"><i class="fas fa-user-minus"></i></button>
+													</f:form>
+													<f:form action="bounce" arguments="{subscriber: subscriber, status: status, searchTerm: searchTerm, list: list}" class="neos-inline">
+														<button type="submit" class="neos-button" title="Als unzustellbar markieren – Mails an diese Adresse kommen zurück" data-neos-toggle="tooltip"><i class="fas fa-ban"></i></button>
+													</f:form>
+												</f:then>
+												<f:else>
+													<f:form action="confirm" arguments="{subscriber: subscriber, status: status, searchTerm: searchTerm, list: list}" class="neos-inline">
+														<f:if condition="{subscriber.status} == 'pending'">
+															<f:then><button type="submit" class="neos-button neos-button-primary" title="Bestätigen – die Zustimmung liegt vor, ohne den Link in der Mail" data-neos-toggle="tooltip"><i class="fas fa-check icon-white"></i></button></f:then>
+															<f:else><button type="submit" class="neos-button neos-button-primary" title="Wieder aufnehmen – bekommt den nächsten Newsletter" data-neos-toggle="tooltip"><i class="fas fa-undo icon-white"></i></button></f:else>
+														</f:if>
+													</f:form>
+												</f:else>
+											</f:if>
+
+											<button class="neos-button neos-button-danger" title="Löschen" data-toggle="modal" href="#subscriber-{it.index}" data-neos-toggle="tooltip">
+												<i class="fas fa-trash-alt icon-white"></i>
+											</button>
+											<div class="neos-hide" id="subscriber-{it.index}">
+												<div class="neos-modal-centered">
+													<div class="neos-modal-content">
+														<div class="neos-modal-header">
+															<button type="button" class="neos-close neos-button" data-dismiss="modal"></button>
+															<div class="neos-header">{subscriber.email} wirklich löschen?</div>
+															<div>
+																<div class="neos-subheader">
+																	<p>
+																		Der Eintrag verschwindet samt Nachweis der Einwilligung. Wer nur keinen Newsletter mehr bekommen soll, wird abgemeldet, nicht gelöscht.<br />
+																		Das lässt sich nicht rückgängig machen.
+																	</p>
+																</div>
+															</div>
+														</div>
+														<div class="neos-modal-footer">
+															<a href="#" class="neos-button" data-dismiss="modal">Abbrechen</a>
+															<f:form action="delete" arguments="{subscriber: subscriber, status: status, searchTerm: searchTerm, list: list}" class="neos-inline">
+																<button type="submit" class="neos-button neos-button-danger">Ja, löschen</button>
+															</f:form>
+														</div>
+													</div>
+												</div>
+												<div class="neos-modal-backdrop neos-in"></div>
+											</div>
+										</div>
+									</td>
+								</tr>
+							</f:for>
+						</tbody>
+					</table>
+				</f:widget.paginate>
+			</f:else>
+		</f:if>
+	</div>
+
+	<div class="neos-footer">
+		<f:link.action action="new" class="neos-button neos-button-primary">Adresse eintragen</f:link.action>
+		<f:link.action action="import" class="neos-button">CSV importieren</f:link.action>
+		<f:link.action action="export" format="csv" arguments="{status: status, searchTerm: searchTerm, list: list}" class="neos-button" title="Die aktuelle Liste als CSV herunterladen" additionalAttributes="{data-neos-toggle: 'tooltip'}">CSV exportieren</f:link.action>
+	</div>
+
+	<f:render partial="Backend/NewsletterStyles" />
+</f:section>

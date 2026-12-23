@@ -1,0 +1,5 @@
+<!-- The lists of one address: active ones plain, those still waiting for the
+     confirmation link marked. Left lists are not shown (see "Bearbeiten"). -->
+<f:for each="{subscriber.activeLists}" as="activeList"><span class="neos-label oib-list-label">{activeList.name}</span> </f:for>
+<f:for each="{subscriber.pendingLists}" as="pendingList"><span class="neos-label neos-label-warning oib-list-label" title="Wartet auf Bestätigung">{pendingList.name}</span> </f:for>
+<f:if condition="!{subscriber.activeLists} && !{subscriber.pendingLists}"><span class="oib-muted">keine</span></f:if>

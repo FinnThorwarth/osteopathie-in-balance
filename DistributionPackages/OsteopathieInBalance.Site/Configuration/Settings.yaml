@@ -1,0 +1,40 @@
+Neos:
+  Flow:
+    mvc:
+      routes:
+        'OsteopathieInBalance.Site':
+          position: 'before Neos.Neos'
+  Neos:
+    fusion:
+      autoInclude:
+        'OsteopathieInBalance.Site': true
+    nodeTypes:
+      groups:
+        newsletter:
+          label: 'Newsletter'
+          position: 160
+          icon: 'icon-envelope'
+
+    # Backend module "Verwaltung › Newsletter": subscriber list and send-outs
+    # (see Controller\Backend\NewsletterController). Access is the method
+    # privilege in Policy.yaml, granted to every editor.
+    modules:
+      management:
+        submodules:
+          newsletter:
+            label: 'Newsletter'
+            description: 'Empfänger verwalten, Testmail schicken, Versand vorbereiten'
+            controller: 'OsteopathieInBalance\Site\Controller\Backend\NewsletterController'
+            icon: 'fas fa-envelope'
+            mainStylesheet: 'Lite'
+            privilegeTarget: 'OsteopathieInBalance.Site:Backend.Newsletter'
+
+OsteopathieInBalance:
+  Site:
+    newsletter:
+      senderAddress: 'mail@osteopathie-in-balance.com'
+      senderName: 'Osteopathie in Balance'
+      baseUri: 'https://www.osteopathie-in-balance.com/'
+      batchSize: 50
+      pendingLifetimeDays: 14
+      unsubscribedLifetimeYears: 3

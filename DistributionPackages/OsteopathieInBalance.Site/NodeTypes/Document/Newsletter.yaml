@@ -1,0 +1,117 @@
+'Neos.Neos:Document':
+  constraints:
+    nodeTypes:
+      'OsteopathieInBalance.Site:Document.Newsletter': false
+      'OsteopathieInBalance.Site:Document.NewsletterArchive': false
+
+'OsteopathieInBalance.Site:Document.NewsletterArchive':
+  superTypes:
+    'Neos.Neos:Document': true
+  ui:
+    icon: 'icon-envelope-open'
+    label: 'Newsletter-Archiv'
+    group: 'newsletter'
+  constraints:
+    nodeTypes:
+      '*': false
+      'OsteopathieInBalance.Site:Document.Newsletter': true
+  childNodes:
+    main:
+      type: 'Neos.Neos:ContentCollection'
+      constraints:
+        nodeTypes:
+          '*': false
+          'OsteopathieInBalance.Site:Content.NewsletterForm': true
+          'Thorwarth.BaseSite:Content.Text': true
+
+'OsteopathieInBalance.Site:Document.Newsletter':
+  superTypes:
+    'Neos.Neos:Document': true
+  ui:
+    icon: 'icon-envelope'
+    label: 'Newsletter'
+    group: 'newsletter'
+    inspector:
+      groups:
+        mail:
+          label: 'E-Mail'
+          position: 10
+          icon: 'icon-paper-plane'
+  constraints:
+    nodeTypes:
+      '*': false
+  childNodes:
+    main:
+      type: 'Neos.Neos:ContentCollection'
+      constraints:
+        nodeTypes:
+          '*': false
+          'Thorwarth.BaseSite:Content.Text': true
+          'Thorwarth.BaseSite:Content.Headline': true
+          'Thorwarth.BaseSite:Content.Button': true
+  properties:
+    subject:
+      type: string
+      ui:
+        label: 'Betreff'
+        reloadIfChanged: true
+        inspector:
+          group: 'mail'
+          position: 10
+        help:
+          message: 'Leer lassen, um den Seitentitel zu verwenden.'
+    preheader:
+      type: string
+      ui:
+        label: 'Vorschautext'
+        reloadIfChanged: true
+        inspector:
+          group: 'mail'
+          position: 20
+        help:
+          message: 'Die Zeile, die viele Mail-Programme neben dem Betreff anzeigen.'
+    recipientList:
+      type: string
+      ui:
+        label: 'Empfängerliste'
+        reloadIfChanged: false
+        inspector:
+          group: 'mail'
+          position: 3
+          editor: 'Neos.Neos/Inspector/Editors/SelectBoxEditor'
+          editorOptions:
+            allowEmpty: true
+            placeholder: 'Standardliste'
+            dataSourceIdentifier: 'oib-newsletter-lists'
+        help:
+          message: 'An wen der Versand geht (Verwaltung › Newsletter). Leer = Standardliste. Weitere Listen legen Sie im Newsletter-Modul unter „Listen“ an.'
+    publishedAt:
+      type: DateTime
+      ui:
+        label: 'Versanddatum'
+        reloadIfChanged: true
+        inspector:
+          group: 'mail'
+          position: 5
+          editorOptions:
+            format: 'd.m.Y'
+    motto:
+      type: string
+      defaultValue: ''
+      ui:
+        label: 'Unterzeile'
+        reloadIfChanged: true
+        inspector:
+          group: 'mail'
+          position: 30
+
+# Allow the archive below the homepage and below normal pages
+'Thorwarth.BaseSite:Document.Homepage':
+  constraints:
+    nodeTypes:
+      'OsteopathieInBalance.Site:Document.NewsletterArchive': true
+
+'Thorwarth.BaseSite:Document.Page':
+  constraints:
+    nodeTypes:
+      'OsteopathieInBalance.Site:Document.NewsletterArchive': true

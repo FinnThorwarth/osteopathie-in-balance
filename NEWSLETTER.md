@@ -1,0 +1,47 @@
+# Newsletter für Osteopathie in Balance
+
+## Redaktion
+
+Unter **Inhaltsverwaltung › Newsletter** lassen sich Empfänger suchen, per CSV importieren oder exportieren und mehreren Listen zuordnen. Weitere Listen entstehen im Reiter **Listen**. Die Option **Anmeldung über die Website erlauben** macht eine Liste im Formular auswählbar. Die Standardliste ist immer offen.
+
+Das Formular über dem Footer meldet für die Standardliste an. Ein Inhaltselement **Newsletter-Anmeldung** in der Hauptspalte ersetzt dieses Formular auf der jeweiligen Seite. Im Inspektor lassen sich Einleitung, Namensfeld und Empfängerliste einstellen. Ohne Listenauswahl gilt die jeweils aktuelle Standardliste.
+
+1. Unter der Seite **Newsletter** vom Typ **Newsletter-Archiv** eine Unterseite vom Typ **Newsletter** anlegen.
+2. Betreff, Vorschautext, Unterzeile und Empfängerliste im Inspektor festlegen. Text, Überschriften und Buttons bilden die Ausgabe. Ohne Betreff gilt der Seitentitel.
+3. Veröffentlichen. Die Ausgabe ist als Webseite im öffentlichen Archiv lesbar. Die Empfängerliste bestimmt ausschließlich den E-Mail-Versand. Das Versanddatum dient der Anzeige.
+4. Im Reiter **Versand** eine Testmail an die eigene Adresse schicken. Links, Inhalt, Empfängerzahl und Liste prüfen. Der Abmeldelink in der Testmail enthält einen Testwert.
+5. Mit **Versenden** die Ausgabe in die Warteschlange stellen. Vor jeder Zustellung prüft der Versand erneut die aktive Mitgliedschaft.
+
+Jede Online-Anmeldung erhält einen eigenen Link für genau eine Liste. Erst die Bestätigung auf der verlinkten Seite aktiviert die Mitgliedschaft. Die Abmeldung gilt ebenfalls pro Liste. Der manuelle Eintrag und der CSV-Import versenden keine Bestätigungsmails. Nur mit bereits dokumentierter Einwilligung als bestätigt markieren.
+
+## Inbetriebnahme
+
+Aus dem Projektverzeichnis mit dem Produktionskontext der Installation ausführen.
+
+```sh
+./flow flow:cache:flush --force
+./flow doctrine:migrate
+./flow resource:publish --collection static
+./flow newsletter:lists
+```
+
+Der mitgelieferte Neos-Inhalt enthält das Archiv unter `/newsletter`. Bei einer bestehenden Installation ohne Archiv einmal eine Seite vom Typ **Newsletter-Archiv** mit dem Pfadsegment `newsletter` unter der Startseite anlegen, im Menü verbergen und das Formular als Inhalt einfügen. Die bestehende Website dafür nicht neu importieren.
+
+Vor dem ersten Versand die öffentliche Adresse unter `OsteopathieInBalance.Site.newsletter.baseUri`, den Absender und den Mailtransport von Neos.SymfonyMailer prüfen. Die Voreinstellung verwendet `https://www.osteopathie-in-balance.com/` und `mail@osteopathie-in-balance.com`. Die Anschrift der Mailvorlage stammt aus dem Impressum. Für den Datenschutztext die Speicherung von E-Mail-Adresse, optionalem Namen, Listen, Zeitpunkten und IP-Adressen sowie die Löschfristen berücksichtigen.
+
+Die folgenden Cronjobs verwenden das Projektverzeichnis als Arbeitsverzeichnis. Pro Durchlauf werden bis zu 50 Mails je Ausgabe versendet. Der zweite Job entfernt offene Anmeldungen nach 14 Tagen und abgemeldete Einträge nach drei Jahren. Beide Fristen und die Paketgröße stehen in der Newsletter-Konfiguration.
+
+```cron
+*/5 * * * * FLOW_CONTEXT=Production ./flow newsletter:dispatch
+15 3 * * * FLOW_CONTEXT=Production ./flow newsletter:cleanup
+```
+
+## Lokale Prüfung
+
+Im Kontext `Development/Docker` gehen Nachrichten an MailHog. Bei abweichendem Host-Port in `Configuration/Development/Docker/Settings.Newsletter.yaml` die öffentliche `baseUri` anpassen. Die interne `renderBaseUri` bleibt auf Port 8081. Die Befehle laufen im Neos-Container.
+
+```sh
+bin/phpunit --do-not-cache-result --bootstrap Packages/Libraries/autoload.php DistributionPackages/OsteopathieInBalance.Site/Tests/Unit
+./flow newsletter:list
+./flow newsletter:stats
+```

@@ -1,0 +1,7 @@
+<f:switch expression="{subscriber.status}">
+	<f:case value="confirmed"><span class="neos-label neos-label-success">{statusLabels.confirmed}</span></f:case>
+	<f:case value="pending"><span class="neos-label neos-label-warning">{statusLabels.pending}</span></f:case>
+	<f:case value="unsubscribed"><span class="neos-label">{statusLabels.unsubscribed}</span></f:case>
+	<f:case value="bounced"><span class="neos-label neos-label-important">{statusLabels.bounced}</span></f:case>
+	<f:defaultCase><span class="neos-label">{subscriber.status}</span></f:defaultCase>
+</f:switch>

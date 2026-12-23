@@ -1,0 +1,9 @@
+{namespace neos=Neos\Neos\ViewHelpers}
+<!-- Copy of Neos.Neos' BackendSubModule layout: a module of another package
+     does not see Neos' layout root path, and the wrapping backend page
+     (header, menu, flash messages) is added by Neos' ModuleController anyway. -->
+<div class="neos-content neos-container-fluid">
+	<f:render section="subtitle" optional="1" />
+
+	<f:render section="content" />
+</div>

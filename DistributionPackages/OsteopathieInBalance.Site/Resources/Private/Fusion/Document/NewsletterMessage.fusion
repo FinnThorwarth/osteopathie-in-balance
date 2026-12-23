@@ -1,0 +1,29 @@
+newsletterMessage = OsteopathieInBalance.Site:Document.NewsletterMessage
+
+prototype(OsteopathieInBalance.Site:Document.NewsletterMessage) < prototype(Thorwarth.BaseSite:Document.AbstractPage) {
+    head {
+        titleTag.content = ${String.htmlSpecialChars(headline) + ' | Osteopathie in Balance'}
+        metaRobotsTag.attributes.content = 'noindex,nofollow'
+        canonicalLink >
+        alternateLanguageLinks >
+        openGraphMetaTags >
+        structuredData >
+        geoTags >
+        authorMetaTags >
+    }
+
+    body.prototype(Thorwarth.BaseSite:Component.Organism.DoctolibWidget).@if.visible = false
+    body.content = Neos.Fusion:Component {
+        renderer = afx`
+            <section class="oib-message">
+                <span class="oib-kicker">Newsletter</span>
+                <h1>{String.htmlSpecialChars(headline)}</h1>
+                <p>{String.htmlSpecialChars(message)}</p>
+                <form @if={button} method="post">
+                    <button type="submit" class="oib-action">{button}</button>
+                </form>
+                <a @if={!button} class="oib-action" href="/">Zur Startseite</a>
+            </section>
+        `
+    }
+}

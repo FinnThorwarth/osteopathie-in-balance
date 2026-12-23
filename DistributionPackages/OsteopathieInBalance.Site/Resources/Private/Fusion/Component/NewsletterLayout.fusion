@@ -1,0 +1,60 @@
+prototype(OsteopathieInBalance.Site:Newsletter.Layout) < prototype(Neos.Fusion:Component) {
+    title = ''
+    subtitle = ''
+    preheader = ''
+    content = ''
+    footerNote = ''
+    base = ${String.trim(Configuration.setting('OsteopathieInBalance.Site.newsletter.baseUri'), '/')}
+    css = ':root{color-scheme:light} .oib-copy a{color:#084996} @media only screen and (max-width:620px){.oib-pad{padding:24px 20px!important}.oib-title{font-size:32px!important}}'
+    @private {
+        fonts = ${"@font-face{font-family:Poppins;src:url('" + props.base + "/_Resources/Static/Packages/Thorwarth.BaseSite/Fonts/poppins-v24-latin-regular.woff2') format('woff2')}@font-face{font-family:Cormorant;font-weight:600;src:url('" + props.base + "/_Resources/Static/Packages/Thorwarth.BaseSite/Fonts/cormorant-garamond-v21-latin-600.woff2') format('woff2')}"}
+    }
+
+    renderer = afx`
+        <html lang="de">
+            <head>
+                <meta charset="utf-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1" />
+                <meta name="color-scheme" content="light" />
+                <title>{String.htmlSpecialChars(props.title)}</title>
+                <style>{private.fonts}{props.css}</style>
+            </head>
+            <body style="margin:0;padding:0;background:#fffbf5;">
+                <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">{String.htmlSpecialChars(props.preheader)}</div>
+                <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="background:#fffbf5;">
+                    <tr><td align="center" style="padding:24px 10px;">
+                        <table role="presentation" width="600" border="0" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;">
+                            <tr><td align="center" style="padding:30px 24px;">
+                                <a href={props.base + '/'}><img src={props.base + '/_Resources/Static/Packages/OsteopathieInBalance.Site/Images/NewsletterLogo.png'} width="312" alt="Osteopathie in Balance" style="display:block;width:100%;max-width:312px;height:auto;color:#084996;" /></a>
+                            </td></tr>
+                            <tr><td class="oib-pad" style="padding:30px 40px;background:#eff3fa;color:#084996;text-align:center;">
+                                <h1 class="oib-title" style="font:600 39px/1.12 Cormorant,Georgia,serif;margin:0;">{String.htmlSpecialChars(props.title)}</h1>
+                                <div @if={props.subtitle} style="margin-top:10px;font:16px/1.6 Poppins,Arial,sans-serif;">{String.htmlSpecialChars(props.subtitle)}</div>
+                            </td></tr>
+                            <tr><td class="oib-pad oib-copy" style="padding:32px 40px;color:#3c3c3b;font:16px/1.7 Poppins,Arial,sans-serif;overflow-wrap:anywhere;">
+                                {props.content}
+                            </td></tr>
+                            <tr><td class="oib-pad" style="background:#084996;color:#ffffff;padding:26px 36px;text-align:center;font:13px/1.7 Poppins,Arial,sans-serif;">
+                                <strong>Osteopathie in Balance · Anna-Liesa Rixgens</strong><br />
+                                Fürstenrieder Straße 4a · 80687 München<br />
+                                <a href="mailto:mail@osteopathie-in-balance.com" style="color:#ffffff;">mail@osteopathie-in-balance.com</a>
+                                <div style="margin:14px 0;">{props.footerNote}</div>
+                                <a href={props.base + '/impressum'} style="color:#ffffff;">Impressum</a> · <a href={props.base + '/datenschutz'} style="color:#ffffff;">Datenschutz</a>
+                            </td></tr>
+                        </table>
+                    </td></tr>
+                </table>
+            </body>
+        </html>
+    `
+}
+
+prototype(OsteopathieInBalance.Site:Newsletter.Button) < prototype(Neos.Fusion:Component) {
+    renderer = afx`
+        <table role="presentation" border="0" cellspacing="0" cellpadding="0">
+            <tr><td bgcolor="#084996" style="border-radius:28px;mso-padding-alt:13px 22px;">
+                <a href={props.href} style="display:inline-block;padding:13px 22px;color:#ffffff;text-decoration:none;font:500 16px/1.5 Poppins,Arial,sans-serif;">{props.label}</a>
+            </td></tr>
+        </table>
+    `
+}

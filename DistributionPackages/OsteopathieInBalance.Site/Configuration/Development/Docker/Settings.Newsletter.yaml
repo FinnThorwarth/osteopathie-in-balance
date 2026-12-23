@@ -1,0 +1,10 @@
+Neos:
+  SymfonyMailer:
+    mailer:
+      dsn: 'smtp://mailhog:1025'
+
+OsteopathieInBalance:
+  Site:
+    newsletter:
+      baseUri: 'http://localhost:8081/'
+      renderBaseUri: 'http://localhost:8081/'

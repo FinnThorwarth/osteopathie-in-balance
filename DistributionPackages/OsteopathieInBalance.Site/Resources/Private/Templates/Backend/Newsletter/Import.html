@@ -1,0 +1,44 @@
+{namespace neos=Neos\Neos\ViewHelpers}
+<f:layout name="BackendSubModule" />
+
+<f:section name="subtitle">
+	<h2>Adressen aus CSV importieren</h2>
+</f:section>
+
+<f:section name="content">
+	<f:form action="importCsv" enctype="multipart/form-data" class="oib-form">
+		<div class="neos-row-fluid">
+			<fieldset class="neos-span6">
+				<div class="neos-control-group">
+					<label class="neos-control-label" for="csv">CSV-Datei</label>
+					<div class="neos-controls">
+						<f:form.upload name="csv" id="csv" additionalAttributes="{accept: '.csv,.txt,text/csv,text/plain', required: 'required'}" />
+						<p class="neos-help-block">
+							Eine Adresse pro Zeile, dahinter optional der Name – getrennt durch Semikolon, Komma oder Tabulator.
+							Eine Kopfzeile wird erkannt und übersprungen. Adressen, die schon eingetragen sind, bleiben unverändert<f:if condition="{severalLists}"> – mit dem Häkchen unten kommen bestätigte Adressen aber auf die gewählten Listen</f:if>.
+						</p>
+					</div>
+				</div>
+				<f:render partial="Backend/ListChoice" arguments="{lists: lists, severalLists: severalLists}" />
+				<div class="neos-control-group">
+					<div class="neos-controls">
+						<label class="neos-checkbox" for="confirmed">
+							<f:form.checkbox name="confirmed" id="confirmed" value="1" checked="true" />
+							<span>Die Einwilligung liegt für alle Adressen vor – sofort als bestätigt eintragen</span>
+						</label>
+						<p class="neos-help-block">
+							Das ist der Weg für die bisherige Liste aus webEdition: Die Empfänger haben dort schon zugestimmt,
+							der Nachweis ist der Export von dort. Ohne Häkchen warten alle Adressen auf Bestätigung.
+						</p>
+					</div>
+				</div>
+			</fieldset>
+		</div>
+		<div class="neos-footer">
+			<f:link.action action="index" class="neos-button">Abbrechen</f:link.action>
+			<button type="submit" class="neos-button neos-button-primary">Importieren</button>
+		</div>
+	</f:form>
+
+	<f:render partial="Backend/NewsletterStyles" />
+</f:section>

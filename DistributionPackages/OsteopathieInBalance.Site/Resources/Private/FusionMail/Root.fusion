@@ -1,0 +1,16 @@
+include: resource://OsteopathieInBalance.Site/Private/Fusion/Component/NewsletterLayout.fusion
+
+doubleOptIn = OsteopathieInBalance.Site:Newsletter.Layout {
+    title = 'Anmeldung bestätigen'
+    preheader = 'Ein letzter Schritt zu Ihrer Post aus der Praxis.'
+    content = afx`
+        <p style="margin:0 0 16px;">Guten Tag,</p>
+        <p style="margin:0 0 22px;">vielen Dank für Ihr Interesse an meiner Praxis. Bitte bestätigen Sie auf der nächsten Seite Ihre Anmeldung {listName == 'Newsletter' ? 'zum Praxisnewsletter' : 'für „' + String.htmlSpecialChars(listName) + '“'}. Der Link ist {days} Tage gültig.</p>
+        <OsteopathieInBalance.Site:Newsletter.Button href={confirmationUri} label="Zur Bestätigung" />
+        <p style="margin:22px 0;">Herzliche Grüße aus München<br />Anna-Liesa Rixgens</p>
+        <p style="margin:0;font-size:13px;line-height:1.6;">Falls der Button nicht funktioniert, kopieren Sie diesen Link in Ihren Browser:<br />
+            <a href={confirmationUri} style="word-break:break-all;color:#084996;">{confirmationUri}</a>
+        </p>
+    `
+    footerNote = 'Falls Sie sich nicht angemeldet haben, können Sie diese E-Mail ignorieren. Ohne Bestätigung wird das Abonnement nicht aktiviert.'
+}

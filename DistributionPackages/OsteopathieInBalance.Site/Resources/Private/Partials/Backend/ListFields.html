@@ -1,0 +1,33 @@
+<!-- Name, description and the sign-up switch of a list (new and edit). -->
+<div class="neos-control-group">
+	<label class="neos-control-label" for="name">Name</label>
+	<div class="neos-controls">
+		<f:form.textfield name="name" id="name" value="{newsletterList.name}" class="neos-span12" required="true" autofocus="autofocus" />
+	</div>
+</div>
+<div class="neos-control-group">
+	<label class="neos-control-label" for="description">Beschreibung (optional, nur hier im Modul)</label>
+	<div class="neos-controls">
+		<f:form.textarea name="description" id="description" value="{newsletterList.description}" class="neos-span12" rows="3" />
+	</div>
+</div>
+<div class="neos-control-group">
+	<div class="neos-controls">
+		<f:if condition="{newsletterList.default}">
+			<f:then>
+				<p class="neos-help-block">Die Standardliste ist immer für die Anmeldung über die Website offen – die Anmeldung unten auf jeder Seite geht an sie.</p>
+			</f:then>
+			<f:else>
+				<label class="neos-checkbox" for="openForSignup">
+					<f:form.checkbox name="openForSignup" id="openForSignup" value="1" checked="{newsletterList.openForSignup}" />
+					<span>Anmeldung über die Website erlauben</span>
+				</label>
+				<p class="neos-help-block">
+					Dann lässt sich ein Element „Newsletter-Anmeldung“ auf eine Seite setzen, das in diese Liste einträgt
+					(Inspector › Empfängerliste) – mit Bestätigungslink wie bei der Standardliste. Ohne Häkchen kommen
+					Adressen nur von Hand oder per CSV-Import auf die Liste, etwa für eine geschlossene Gruppe.
+				</p>
+			</f:else>
+		</f:if>
+	</div>
+</div>
