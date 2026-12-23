@@ -39,22 +39,11 @@ use OsteopathieInBalance\Site\Domain\Service\SubscriptionService;
  *
  * Every state change is a POST: the links Fluid builds for GET actions carry
  * no CSRF token, and a mail scanner must not be able to delete a subscriber.
+ * Flow checks the token only for unsafe methods, so each such action calls
+ * requireUnsafeHttpMethod() (from Neos >= 9.1.12), which answers GET with 405.
  */
 class NewsletterController extends AbstractModuleController
 {
-    /**
-     * The templates post every state change, but Flow checks the CSRF token only
-     * for unsafe methods — so each such action refuses GET/HEAD itself (405).
-     * Otherwise a link on a foreign page could delete a subscriber or queue a
-     * send-out for a logged-in editor (Neos advisory GHSA-944w, 12/2026).
-     */
-    private function requireUnsafeHttpMethod(): void
-    {
-        if ($this->request->getHttpRequest()->getMethod() !== 'POST') {
-            throw new \Neos\Flow\Mvc\Exception\InvalidRequestMethodException('POST erforderlich.', 1797901001);
-        }
-    }
-
     private const STATUS_LABELS = [
         Subscriber::STATUS_CONFIRMED => 'Bestätigt',
         Subscriber::STATUS_PENDING => 'Wartet auf Bestätigung',
