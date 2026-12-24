@@ -292,7 +292,7 @@ class NewsletterController extends AbstractModuleController
     }
 
     /**
-     * CSV import, e.g. the old webEdition list. One address per line, an
+     * CSV import, e.g. of an existing list. One address per line, an
      * optional name in the second column; `;`, `,` and tab are recognised, a
      * header line is skipped, addresses already in the list are left alone
      * — except that, with the consent ticked, they join the chosen lists.
