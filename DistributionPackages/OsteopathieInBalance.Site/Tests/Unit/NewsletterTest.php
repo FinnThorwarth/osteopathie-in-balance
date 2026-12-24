@@ -57,6 +57,26 @@ final class NewsletterTest extends TestCase
         self::assertFalse($subscriber->receives($second));
     }
 
+    public function testUnsubscribedAddressRejoinsOnlyListsItHasNotLeft(): void
+    {
+        $subscriber = new Subscriber('mail@example.org');
+        $first = new NewsletterList('praxis', 'Praxis', null, true);
+        $second = new NewsletterList('termine', 'Termine', null, true);
+        $subscriber->join($first, true);
+        $subscriber->confirm();
+        $subscriber->leave($first);
+        self::assertSame(Subscriber::STATUS_UNSUBSCRIBED, $subscriber->getStatus());
+
+        self::assertFalse($subscriber->rejoin([$first]));
+        self::assertSame(Subscriber::STATUS_UNSUBSCRIBED, $subscriber->getStatus());
+
+        self::assertTrue($subscriber->rejoin([$first, $second]));
+        self::assertTrue($subscriber->isConfirmed());
+        self::assertNull($subscriber->getUnsubscribedAt());
+        self::assertFalse($subscriber->receives($first));
+        self::assertTrue($subscriber->receives($second));
+    }
+
     public function testPlainTextPreservesActionLinks(): void
     {
         $mail = new MailService();

@@ -278,6 +278,29 @@ class Subscriber
     }
 
     /**
+     * Take an unsubscribed address back with a new consent given by hand, as
+     * the import does. A list the address has left itself stays left: only
+     * the other ones are joined.
+     *
+     * @param array<NewsletterList> $lists
+     * @return bool whether the address is on any of the lists now
+     */
+    public function rejoin(array $lists): bool
+    {
+        $new = array_filter($lists, fn(NewsletterList $list): bool => $this->membershipOf($list) === null);
+        if ($this->status !== self::STATUS_UNSUBSCRIBED || $new === []) {
+            return false;
+        }
+
+        $this->markConfirmed(null);
+        foreach ($new as $list) {
+            $this->join($list, true);
+        }
+
+        return true;
+    }
+
+    /**
      * Leave one list. Once no list is left (active or waiting), the address
      * counts as unsubscribed.
      */

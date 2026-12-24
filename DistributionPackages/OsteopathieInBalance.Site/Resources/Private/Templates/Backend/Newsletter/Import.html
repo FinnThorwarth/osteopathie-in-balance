@@ -15,7 +15,7 @@
 						<f:form.upload name="csv" id="csv" additionalAttributes="{accept: '.csv,.txt,text/csv,text/plain', required: 'required'}" />
 						<p class="neos-help-block">
 							Eine Adresse pro Zeile, dahinter optional der Name – getrennt durch Semikolon, Komma oder Tabulator.
-							Eine Kopfzeile wird erkannt und übersprungen. Adressen, die schon eingetragen sind, bleiben unverändert<f:if condition="{severalLists}"> – mit dem Häkchen unten kommen bestätigte Adressen aber auf die gewählten Listen</f:if>.
+							Eine Kopfzeile wird erkannt und übersprungen. Adressen, die schon eingetragen sind, bleiben unverändert<f:if condition="{severalLists}"> – mit dem Häkchen unten kommen bestätigte und abgemeldete Adressen aber auf die gewählten Listen. Abgemeldete nur, wenn sie nicht schon von genau dieser Liste abgemeldet sind</f:if>.
 						</p>
 					</div>
 				</div>

@@ -296,6 +296,7 @@ class NewsletterController extends AbstractModuleController
      * optional name in the second column; `;`, `,` and tab are recognised, a
      * header line is skipped, addresses already in the list are left alone
      * — except that, with the consent ticked, they join the chosen lists.
+     * An unsubscribed address joins only lists it has not left before.
      *
      * @param array<string> $lists identifiers; none ticked (or only one list) = the default list
      */
@@ -312,6 +313,7 @@ class NewsletterController extends AbstractModuleController
         $added = 0;
         $joined = 0;
         $skipped = 0;
+        $left = 0;
         $invalid = [];
         $seen = [];
 
@@ -338,6 +340,13 @@ class NewsletterController extends AbstractModuleController
                     }
                     $this->subscriberRepository->update($existing);
                     $joined++;
+                } elseif ($confirmed && $existing->getStatus() === Subscriber::STATUS_UNSUBSCRIBED) {
+                    if ($existing->rejoin($chosenLists)) {
+                        $this->subscriberRepository->update($existing);
+                        $joined++;
+                    } else {
+                        $left++;
+                    }
                 } else {
                     $skipped++;
                 }
@@ -369,6 +378,14 @@ class NewsletterController extends AbstractModuleController
                 'Import abgeschlossen',
                 Message::SEVERITY_OK,
                 [$added, $confirmed ? 'bestätigt' : 'unbestätigt', $skipped]
+            );
+        }
+        if ($left > 0) {
+            $this->addFlashMessage(
+                '%d Adressen sind von der gewählten Liste bereits abgemeldet und bleiben es. Liegt eine neue Einwilligung vor, setzen Sie die Adresse unter „Bearbeiten“ wieder auf die Liste.',
+                'Nicht importiert',
+                Message::SEVERITY_WARNING,
+                [$left]
             );
         }
         if ($invalid !== []) {
