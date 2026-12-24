@@ -44,5 +44,9 @@ OsteopathieInBalance:
         password: ''
       baseUri: 'https://www.osteopathie-in-balance.com/'
       batchSize: 50
+      # Newsletter mails per hour, whatever the cron interval. IONOS limits a
+      # mailbox by its age: 50 (up to 7 days), 100 (8-14), 400 (15-30), then 500.
+      # Stay below that, sign-up and test mails use the same mailbox. 0 = no limit.
+      hourlyLimit: 40
       pendingLifetimeDays: 14
       unsubscribedLifetimeYears: 3

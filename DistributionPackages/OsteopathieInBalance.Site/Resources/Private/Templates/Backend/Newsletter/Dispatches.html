@@ -9,7 +9,7 @@
 			Ein Newsletter ist eine Seite unter „Newsletter“ (Betreff, Vorschautext und Unterzeile stehen im Inspector).
 			Die <b>Testmail</b> schickt genau das, was die Empfänger bekämen. <b>In die Warteschlange stellen</b>
 			legt die Mail für alle bestätigten Adressen <f:if condition="{severalLists}"><f:then>ihrer Empfängerliste (Inspector › E-Mail)</f:then><f:else>der Liste</f:else></f:if> ab; der Cron-Job
-			<code>newsletter:dispatch</code> versendet sie dann in Paketen von {batchSize}.
+			<code>newsletter:dispatch</code> versendet sie dann in Paketen von {batchSize}<f:if condition="{hourlyLimit}">, höchstens {hourlyLimit} pro Stunde</f:if>.
 			Der Versand ist also nicht sofort abgeschlossen – die Zahlen hier laufen mit.
 		</p>
 
@@ -66,6 +66,11 @@
 											<button type="submit" class="neos-button" title="Testmail schicken – die Warteschlange bleibt unberührt" data-neos-toggle="tooltip"><i class="fas fa-paper-plane"></i></button>
 										</f:form>
 
+										<f:if condition="{row.failed}">
+											<f:form action="retryFailed" arguments="{node: row.id}" class="neos-inline">
+												<button type="submit" class="neos-button" title="Nur die fehlgeschlagenen Mails noch einmal versuchen – wer sie schon bekommen hat, bekommt sie nicht doppelt" data-neos-toggle="tooltip"><i class="fas fa-undo"></i> {row.failed} erneut versuchen</button>
+											</f:form>
+										</f:if>
 										<f:if condition="{row.listError}"><f:else>
 										<f:if condition="{row.dispatch}">
 											<f:then>

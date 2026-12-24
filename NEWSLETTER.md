@@ -41,7 +41,7 @@ OsteopathieInBalance:
         password: 'PASSWORT_DES_POSTFACHS'
 ```
 
-Die folgenden Cronjobs verwenden das Projektverzeichnis als Arbeitsverzeichnis. Pro Durchlauf werden bis zu 50 Mails je Ausgabe versendet. Der zweite Job entfernt offene Anmeldungen nach 14 Tagen und abgemeldete Einträge nach drei Jahren. Beide Fristen und die Paketgröße stehen in der Newsletter-Konfiguration.
+Die folgenden Cronjobs verwenden das Projektverzeichnis als Arbeitsverzeichnis. Pro Durchlauf werden bis zu 50 Mails je Ausgabe versendet, insgesamt höchstens `hourlyLimit` pro Stunde (Voreinstellung 40). IONOS erlaubt je nach Alter des Postfachs 50 (bis 7 Tage), 100 (8 bis 14 Tage), 400 (15 bis 30 Tage) und danach 500 Mails pro Stunde. Der Wert lässt sich unter `OsteopathieInBalance.Site.newsletter.hourlyLimit` anpassen und sollte darunter bleiben, weil Bestätigungs- und Testmails dasselbe Postfach nutzen. Meldet das Postfach trotzdem „send limit exceeded“, bleiben die restlichen Mails in der Warteschlange. Fehlgeschlagene Mails lassen sich im Reiter **Versand** mit **erneut versuchen** wieder einreihen, ohne dass andere Empfänger die Mail doppelt bekommen. Der zweite Job entfernt offene Anmeldungen nach 14 Tagen und abgemeldete Einträge nach drei Jahren. Beide Fristen und die Paketgröße stehen in der Newsletter-Konfiguration.
 
 ```cron
 */5 * * * * FLOW_CONTEXT=Production ./flow newsletter:dispatch

@@ -75,15 +75,25 @@ class NewsletterDispatcher
             return ['Nichts zu versenden.'];
         }
 
+        $hourlyLimit = (int)($this->settings['hourlyLimit'] ?? 0);
+        $remaining = $hourlyLimit > 0
+            ? $hourlyLimit - $this->dispatchItemRepository->countSentSince(new \DateTimeImmutable('-1 hour'))
+            : PHP_INT_MAX;
+
         $lines = [];
         foreach ($pending as $dispatch) {
-            $items = $this->dispatchItemRepository->findQueued($dispatch, $limit);
+            $items = $this->dispatchItemRepository->findQueued($dispatch, max(1, min($limit, $remaining)));
 
             if ($items === []) {
                 $dispatch->markFinished();
                 $this->dispatchRepository->update($dispatch);
                 $this->persistenceManager->persistAll();
                 $lines[] = sprintf('"%s" vollständig versendet.', $dispatch->getSubject());
+                continue;
+            }
+
+            if ($remaining <= 0) {
+                $lines[] = sprintf('"%s" wartet: Stundenlimit von %d Mails erreicht.', $dispatch->getSubject(), $hourlyLimit);
                 continue;
             }
 
@@ -134,7 +144,16 @@ class NewsletterDispatcher
                     );
                     $item->markSent();
                     $sent++;
+                    $remaining--;
                 } catch (\Throwable $exception) {
+                    if (stripos($exception->getMessage(), 'send limit exceeded') !== false) {
+                        // The mailbox is over its quota, not the address wrong: this
+                        // mail and the rest stay queued for a later run.
+                        $lines[] = sprintf('"%s": %d versendet, %d fehlgeschlagen. Versandlimit des Postfachs erreicht, der Rest folgt später.', $dispatch->getSubject(), $sent, $failed);
+                        $this->persistenceManager->persistAll();
+
+                        return $lines;
+                    }
                     $item->markFailed($exception->getMessage());
                     $failed++;
                 }

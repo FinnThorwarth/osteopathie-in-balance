@@ -31,6 +31,22 @@ class DispatchItemRepository extends Repository
     }
 
     /**
+     * @return array<DispatchItem>
+     */
+    public function findFailed(NewsletterDispatch $dispatch): array
+    {
+        $query = $this->createQuery();
+
+        return $query
+            ->matching($query->logicalAnd(
+                $query->equals('dispatch', $dispatch),
+                $query->equals('status', DispatchItem::STATUS_FAILED)
+            ))
+            ->execute()
+            ->toArray();
+    }
+
+    /**
      * The queue rows of one recipient. They reference the subscriber through
      * a foreign key, so they have to go before the subscriber can be deleted.
      *
@@ -44,6 +60,21 @@ class DispatchItemRepository extends Repository
             ->matching($query->equals('subscriber', $subscriber))
             ->execute()
             ->toArray();
+    }
+
+    /**
+     * Mails sent since then, over all send-outs.
+     */
+    public function countSentSince(\DateTimeInterface $since): int
+    {
+        $query = $this->createQuery();
+
+        return $query
+            ->matching($query->logicalAnd(
+                $query->equals('status', DispatchItem::STATUS_SENT),
+                $query->greaterThanOrEqual('sentAt', $since)
+            ))
+            ->count();
     }
 
     public function countByStatus(NewsletterDispatch $dispatch, string $status): int

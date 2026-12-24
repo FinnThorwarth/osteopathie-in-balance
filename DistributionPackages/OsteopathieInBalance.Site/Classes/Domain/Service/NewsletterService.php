@@ -22,6 +22,7 @@ use Neos\Neos\Domain\SubtreeTagging\NeosVisibilityConstraints;
 use OsteopathieInBalance\Site\Domain\Model\DispatchItem;
 use OsteopathieInBalance\Site\Domain\Model\NewsletterDispatch;
 use OsteopathieInBalance\Site\Domain\Model\NewsletterList;
+use OsteopathieInBalance\Site\Domain\Repository\DispatchItemRepository;
 use OsteopathieInBalance\Site\Domain\Repository\NewsletterDispatchRepository;
 use OsteopathieInBalance\Site\Domain\Repository\SubscriberRepository;
 
@@ -46,6 +47,9 @@ class NewsletterService
 
     #[Flow\Inject]
     protected NewsletterDispatchRepository $dispatchRepository;
+
+    #[Flow\Inject]
+    protected DispatchItemRepository $dispatchItemRepository;
 
     #[Flow\Inject]
     protected MailService $mailService;
@@ -264,6 +268,33 @@ class NewsletterService
         $this->persistenceManager->persistAll();
 
         return $dispatch;
+    }
+
+    /**
+     * Queue only the failed mails of a send-out again; nobody who got the
+     * mail gets it twice. Addresses that left the list or were marked as
+     * undeliverable since are left out.
+     *
+     * @return int number of mails queued again
+     */
+    public function retryFailed(NewsletterDispatch $dispatch): int
+    {
+        $list = $dispatch->getNewsletterList();
+        $count = 0;
+        foreach ($list === null ? [] : $this->dispatchItemRepository->findFailed($dispatch) as $item) {
+            if ($item->getSubscriber()->receives($list)) {
+                $item->requeue();
+                $this->dispatchItemRepository->update($item);
+                $count++;
+            }
+        }
+        if ($count > 0) {
+            $dispatch->reopen();
+            $this->dispatchRepository->update($dispatch);
+            $this->persistenceManager->persistAll();
+        }
+
+        return $count;
     }
 
     private function validateMail(string $html): void

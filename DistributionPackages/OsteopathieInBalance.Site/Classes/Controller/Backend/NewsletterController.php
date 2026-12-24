@@ -637,6 +637,7 @@ class NewsletterController extends AbstractModuleController
                 NewsletterDispatch::STATUS_FINISHED => 'Versendet',
             ],
             'batchSize' => (int)($this->settings['newsletter']['batchSize'] ?? 50),
+            'hourlyLimit' => (int)($this->settings['newsletter']['hourlyLimit'] ?? 0),
         ]);
     }
 
@@ -683,6 +684,23 @@ class NewsletterController extends AbstractModuleController
             Message::SEVERITY_OK,
             [$dispatch->getItems()->count()]
         );
+        $this->redirect('dispatches');
+    }
+
+    /**
+     * Another try at the mails that failed, without sending anything twice.
+     */
+    public function retryFailedAction(string $node): void
+    {
+        $this->requireUnsafeHttpMethod();
+        $dispatch = $this->newsletterService->findDispatch($this->requireNewsletter($node));
+        $count = $dispatch !== null ? $this->newsletterService->retryFailed($dispatch) : 0;
+
+        if ($count === 0) {
+            $this->addFlashMessage('Von den fehlgeschlagenen Adressen steht keine mehr als bestätigt auf der Liste.', 'Nichts zu wiederholen', Message::SEVERITY_WARNING);
+        } else {
+            $this->addFlashMessage('%d fehlgeschlagene Mails sind wieder in der Warteschlange.', 'Neuer Versuch', Message::SEVERITY_OK, [$count]);
+        }
         $this->redirect('dispatches');
     }
 

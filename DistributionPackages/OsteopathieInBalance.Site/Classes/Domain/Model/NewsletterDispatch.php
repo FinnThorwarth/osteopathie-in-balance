@@ -197,6 +197,15 @@ class NewsletterDispatch
         $this->status = self::STATUS_SENDING;
     }
 
+    /**
+     * Back into the queue, for another try at the failed mails.
+     */
+    public function reopen(): void
+    {
+        $this->status = self::STATUS_PREPARED;
+        $this->finishedAt = null;
+    }
+
     public function markFinished(): void
     {
         $this->status = self::STATUS_FINISHED;
