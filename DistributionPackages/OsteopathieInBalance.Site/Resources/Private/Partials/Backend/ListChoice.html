@@ -7,6 +7,7 @@
 			<f:for each="{lists}" as="choiceList">
 				<label class="neos-checkbox" for="list-{choiceList.identifier}">
 					<f:form.checkbox name="lists[]" id="list-{choiceList.identifier}" value="{choiceList.identifier}" checked="{choiceList.default}" />
+					<span></span>
 					<span>{choiceList.name}<f:if condition="{choiceList.default}"> <span class="oib-muted">(Standardliste)</span></f:if></span>
 				</label>
 			</f:for>

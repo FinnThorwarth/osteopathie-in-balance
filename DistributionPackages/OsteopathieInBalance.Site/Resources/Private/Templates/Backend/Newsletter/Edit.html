@@ -33,6 +33,7 @@
 						<f:for each="{listRows}" as="row">
 							<label class="neos-checkbox" for="list-{row.list.identifier}">
 								<f:form.checkbox name="lists[]" id="list-{row.list.identifier}" value="{row.list.identifier}" checked="{row.checked}" />
+								<span></span>
 								<span>
 									{row.list.name}
 									<f:if condition="{row.membership}">

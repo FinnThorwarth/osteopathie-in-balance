@@ -31,7 +31,8 @@ use OsteopathieInBalance\Site\Domain\Service\SubscriptionService;
  * Backend module "Verwaltung › Newsletter".
  *
  * Three views: the subscriber list (index — search, status and list filter,
- * confirm by hand, unsubscribe, edit lists, delete, CSV import and export),
+ * confirm by hand, unsubscribe, edit lists, delete, CSV import and export,
+ * taking all addresses of a CSV file off a list),
  * the recipient lists (lists — optional; with only the default list the other
  * views do not mention lists at all) and the send-outs (dispatches — one row
  * per newsletter document with test mail and "queue" buttons). The actual
@@ -381,6 +382,65 @@ class NewsletterController extends AbstractModuleController
         $this->redirect('index');
     }
 
+    public function removalAction(string $list = ''): void
+    {
+        $this->setTitle('Newsletter · Empfänger per CSV entfernen');
+        $this->assignListChoice();
+        $this->view->assign('list', $list);
+    }
+
+    /**
+     * First step of taking the addresses of a CSV file off a list: only
+     * counts, so a wrong file or list is noticed before anything changes.
+     */
+    public function previewRemovalAction(?UploadedFileInterface $csv = null, string $list = ''): void
+    {
+        $this->requireUnsafeHttpMethod();
+        $newsletterList = $this->requireRemovalList($list);
+        if ($csv === null || $csv->getError() !== UPLOAD_ERR_OK || $csv->getSize() === 0) {
+            $this->addFlashMessage('Bitte wählen Sie eine CSV-Datei aus.', 'Nichts entfernt', Message::SEVERITY_ERROR);
+            $this->redirect('removal', null, null, ['list' => $list]);
+        }
+
+        $emails = [];
+        $invalid = [];
+        foreach ($this->parseCsv((string)$csv->getStream()) as [$email]) {
+            $email = strtolower(trim($email));
+            if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+                $invalid[] = $email;
+            } else {
+                $emails[$email] = $email;
+            }
+        }
+        $found = array_map(
+            static fn(Subscriber $subscriber): string => $subscriber->getEmail(),
+            $this->subscriptionService->findOnList($newsletterList, array_values($emails))
+        );
+
+        $this->setTitle('Newsletter · Empfänger per CSV entfernen');
+        $this->view->assignMultiple([
+            'newsletterList' => $newsletterList,
+            'emails' => implode("\n", $found),
+            'examples' => implode(', ', array_slice($found, 0, 10)) . (count($found) > 10 ? ', …' : ''),
+            'found' => count($found),
+            'notFound' => count($emails) - count($found),
+            'invalid' => count($invalid),
+        ]);
+    }
+
+    /**
+     * @param string $emails the addresses found by the preview, one per line
+     */
+    public function removeFromListAction(string $list, string $emails): void
+    {
+        $this->requireUnsafeHttpMethod();
+        $newsletterList = $this->requireRemovalList($list);
+        $removed = $this->subscriptionService->removeFromList($newsletterList, preg_split('/\s+/', $emails, -1, PREG_SPLIT_NO_EMPTY) ?: []);
+
+        $this->addFlashMessage('%d Adressen sind von der Liste „%s“ entfernt.', 'Entfernt', Message::SEVERITY_OK, [$removed, $newsletterList->getName()]);
+        $this->redirect('index', null, null, ['list' => $list]);
+    }
+
     /**
      * The current list (or the filtered part of it) as a CSV download.
      */
@@ -631,6 +691,20 @@ class NewsletterController extends AbstractModuleController
     private function chosenLists(array $identifiers): array
     {
         return $this->listService->resolveMany($identifiers) ?: [$this->listService->defaultList()];
+    }
+
+    /**
+     * Unlike the import this never falls back to the default list.
+     */
+    private function requireRemovalList(string $identifier): NewsletterList
+    {
+        $newsletterList = $this->listService->findByIdentifier($identifier);
+        if ($newsletterList === null) {
+            $this->addFlashMessage('Bitte wählen Sie eine Liste aus.', 'Nichts entfernt', Message::SEVERITY_ERROR);
+            $this->redirect('removal');
+        }
+
+        return $newsletterList;
     }
 
     private function requireNewsletter(string $aggregateId): Node

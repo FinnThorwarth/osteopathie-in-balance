@@ -65,6 +65,9 @@
 .oib-message { padding-block: clamp(5rem, 10vw, 10rem); text-align: center; }
 .oib-message p { margin: 0 auto 1.8rem; max-width: 58ch; }
 .oib-issue, .oib-archive { max-width: 64rem; margin: auto; padding: 3rem 1.5rem; }
+/* Align text blocks with the title. Coloured blocks keep their inner spacing. */
+.oib-issue .content-headline > .container,
+.oib-issue .content-text:not([class*="bg-"], .text-image--dark) > .container { max-width: none; padding-inline: 0; }
 .oib-archive li { border-bottom: 1px solid #d5dfe9; padding: 1rem 0; }
 .oib-archive time { display: block; font-size: .9rem; }
 @media (min-width: 52rem) {

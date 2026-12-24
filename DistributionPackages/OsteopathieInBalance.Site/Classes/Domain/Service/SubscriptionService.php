@@ -110,6 +110,45 @@ class SubscriptionService
     }
 
     /**
+     * Which of these addresses are on the list, active or waiting for confirmation.
+     *
+     * @param array<string> $emails
+     * @return list<Subscriber>
+     */
+    public function findOnList(NewsletterList $list, array $emails): array
+    {
+        $found = [];
+        foreach (array_unique(array_map(static fn(string $email): string => strtolower(trim($email)), $emails)) as $email) {
+            $subscriber = $this->subscriberRepository->findOneByEmail($email);
+            $membership = $subscriber?->membershipOf($list);
+            if ($membership !== null && !$membership->isUnsubscribed()) {
+                $found[] = $subscriber;
+            }
+        }
+
+        return $found;
+    }
+
+    /**
+     * Take many addresses off one list. Other lists stay as they are, and the
+     * records are kept as proof of consent, as with a single unsubscribe.
+     *
+     * @param array<string> $emails
+     * @return int number of addresses taken off the list
+     */
+    public function removeFromList(NewsletterList $list, array $emails): int
+    {
+        $subscribers = $this->findOnList($list, $emails);
+        foreach ($subscribers as $subscriber) {
+            $subscriber->leave($list);
+            $this->subscriberRepository->update($subscriber);
+        }
+        $this->persistenceManager->persistAll();
+
+        return count($subscribers);
+    }
+
+    /**
      * Delete an address with everything that references it: its queue rows
      * (foreign key) and, by cascade, its list memberships.
      */

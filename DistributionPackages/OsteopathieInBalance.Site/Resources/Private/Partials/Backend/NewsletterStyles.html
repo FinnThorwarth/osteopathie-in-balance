@@ -18,7 +18,8 @@
 	.neos .oib-numbers span + span { margin-left: 8px; }
 	.neos .oib-form fieldset { margin-bottom: 20px; }
 	.neos .oib-form .neos-checkbox { display: flex; align-items: flex-start; gap: 8px; }
-	.neos .oib-form .neos-checkbox input { margin-top: 3px; }
+	/* Neos draws the box on the span right after the input, so the text needs a span of its own. */
+	.neos .oib-form .neos-checkbox input + span { flex: none; margin-right: 0; }
 	.neos .oib-form .neos-checkbox + .neos-checkbox { margin-top: 6px; }
 	.neos .oib-list-filter { margin-bottom: 0; }
 	.neos .oib-filter-label { color: #999; margin-right: 8px; }

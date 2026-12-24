@@ -4,6 +4,8 @@
 
 Unter **Inhaltsverwaltung › Newsletter** lassen sich Empfänger suchen, per CSV importieren oder exportieren und mehreren Listen zuordnen. Weitere Listen entstehen im Reiter **Listen**. Die Option **Anmeldung über die Website erlauben** macht eine Liste im Formular auswählbar. Die Standardliste ist immer offen.
 
+**Per CSV entfernen** nimmt alle Adressen einer CSV-Datei von einer gewählten Liste. Vor der Änderung zeigt eine Kontrollseite die Zahl der Treffer. Andere Listen bleiben unberührt, die Einträge bleiben als Nachweis gespeichert. Wer auf keiner Liste mehr steht, gilt als abgemeldet.
+
 Über dem Footer steht auf allen Seiten ein Button, der auf die Newsletter-Seite `/praxis/newsletter` verweist. Das Anmeldeformular selbst ist das Inhaltselement **Newsletter-Anmeldung**. Auf Seiten, die es in der Hauptspalte enthalten, entfällt der Button. Im Inspektor lassen sich Einleitung, Namensfeld und Empfängerliste einstellen. Ohne Listenauswahl gilt die jeweils aktuelle Standardliste.
 
 1. Unter der Seite **Newsletter** vom Typ **Newsletter-Archiv** eine Unterseite vom Typ **Newsletter** anlegen.

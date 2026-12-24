@@ -1,0 +1,31 @@
+{namespace neos=Neos\Neos\ViewHelpers}
+<f:layout name="BackendSubModule" />
+
+<f:section name="subtitle">
+	<h2>Empfänger per CSV entfernen</h2>
+</f:section>
+
+<f:section name="content">
+	<f:form action="removeFromList" class="oib-form">
+		<div class="neos-row-fluid">
+			<p><b>{found}</b> Adressen aus der Datei stehen auf der Liste „{newsletterList.name}“.</p>
+			<f:if condition="{found}"><p class="oib-muted">{examples}</p></f:if>
+			<f:if condition="{notFound}"><p>{notFound} Adressen stehen nicht auf dieser Liste und bleiben unverändert.</p></f:if>
+			<f:if condition="{invalid}"><p>{invalid} Zeilen enthalten keine gültige Adresse und werden übersprungen.</p></f:if>
+			<f:if condition="{found}">
+				<p class="oib-hint">
+					Die Adressen bekommen keine Newsletter dieser Liste mehr, andere Listen bleiben unberührt. Wer danach auf keiner
+					Liste mehr steht, gilt als abgemeldet. Die Einträge bleiben als Nachweis der Einwilligung gespeichert.
+				</p>
+			</f:if>
+		</div>
+		<f:form.hidden name="list" value="{newsletterList.identifier}" />
+		<f:form.hidden name="emails" value="{emails}" />
+		<div class="neos-footer">
+			<f:link.action action="removal" arguments="{list: newsletterList.identifier}" class="neos-button">Zurück</f:link.action>
+			<f:if condition="{found}"><button type="submit" class="neos-button neos-button-danger">{found} Adressen entfernen</button></f:if>
+		</div>
+	</f:form>
+
+	<f:render partial="Backend/NewsletterStyles" />
+</f:section>

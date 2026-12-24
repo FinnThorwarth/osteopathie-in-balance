@@ -142,6 +142,7 @@
 	<div class="neos-footer">
 		<f:link.action action="new" class="neos-button neos-button-primary">Adresse eintragen</f:link.action>
 		<f:link.action action="import" class="neos-button">CSV importieren</f:link.action>
+		<f:link.action action="removal" arguments="{list: list}" class="neos-button" title="Alle Adressen einer CSV-Datei von einer Liste nehmen" additionalAttributes="{data-neos-toggle: 'tooltip'}">Per CSV entfernen</f:link.action>
 		<f:link.action action="export" format="csv" arguments="{status: status, searchTerm: searchTerm, list: list}" class="neos-button" title="Die aktuelle Liste als CSV herunterladen" additionalAttributes="{data-neos-toggle: 'tooltip'}">CSV exportieren</f:link.action>
 	</div>
 
